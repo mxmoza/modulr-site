@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Montserrat, Arial, sans-serif">
+<defs>
+  <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1f1f24" stroke-width="1"/></pattern>
+  <pattern id="G" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g)"/><path d="M100 0H0V100" fill="none" stroke="#2a2a30" stroke-width="1"/></pattern>
+  <radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+  <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z" fill="#a0a0aa"/></marker>
+  <pattern id="hex" width="28" height="48" patternUnits="userSpaceOnUse" patternTransform="scale(1)"><path d="M14 0L28 8V24L14 32L0 24V8Z M14 32V48" fill="none" stroke="#6b6b74" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="#111114"/>
+<rect width="1200" height="900" fill="url(#G)"/>
+<rect width="1200" height="900" fill="url(#glow)"/>
+<g>
+<path d="M150 640 C150 470 230 360 360 330 L840 330 C970 360 1050 470 1050 640 L1050 700 L150 700 Z" fill="#141417" stroke="#6b6b74" stroke-width="3"/>
+<path d="M300 330 L380 190 L820 190 L900 330" fill="none" stroke="#6b6b74" stroke-width="3"/>
+<path d="M395 205 L805 205 L870 320 L330 320 Z" fill="#0d0d10" stroke="#2a2a30" stroke-width="2"/>
+<path d="M190 430 H420 L400 470 H200 Z M1010 430 H780 L800 470 H1000 Z" fill="#8b5cf6" opacity=".85"/>
+<path d="M190 430 H420 M1010 430 H780" stroke="#c4b5fd" stroke-width="3"/>
+<rect x="470" y="500" width="260" height="130" rx="8" fill="#1b1b20" stroke="#e5e7eb" stroke-width="3"/>
+<text x="600" y="582" text-anchor="middle" font-size="44" font-weight="800" letter-spacing="5" fill="#e5e7eb">MOD 3D</text>
+<rect x="230" y="700" width="120" height="70" rx="8" fill="#0d0d10" stroke="#6b6b74" stroke-width="2"/>
+<rect x="850" y="700" width="120" height="70" rx="8" fill="#0d0d10" stroke="#6b6b74" stroke-width="2"/>
+<path d="M480 500 l-70 -70 M720 500 l70 -70" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 7"/>
+
+<g font-size="20" font-weight="600"><path d="M730 520L900 120" stroke="#8b5cf6" stroke-width="1.5"/><circle cx="730" cy="520" r="4" fill="#8b5cf6"/>
+<text x="910" y="127" text-anchor="start" fill="#e5e7eb">Retrait sans outil</text></g></g>
+<g font-size="17">
+  <rect x="748" y="808" width="420" height="60" fill="#111114" stroke="#2a2a30"/>
+  <path d="M748 838H1168" stroke="#2a2a30"/>
+  <text x="762" y="829" fill="#e5e7eb" font-weight="700">Support de plaque · installé</text>
+  <text x="762" y="859" fill="#a0a0aa" font-size="14">IMAGE TEMPORAIRE · support-plaque-aimante-03.svg</text>
+</g>
+<path d="M28 28h28M28 28v28M1172 28h-28M1172 28v28M28 872h28M28 872v-28" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+</svg>

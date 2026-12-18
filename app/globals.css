@@ -1,26 +1,280 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * DESIGN TOKENS — MODULR
+ * Noir carbone, gris acier, blanc titane, une seule couleur d'accent (violet).
+ * Pour changer l'accent : modifie --color-violet et --color-violet-deep.
+ */
+@theme {
+  --color-carbon: #0a0a0a;
+  --color-graphite: #121215;
+  --color-panel: #18181c;
+  --color-steel: #2e2e33;
+  --color-steel-light: #45454d;
+  --color-ash: #a0a0aa;
+  --color-titanium: #e5e7eb;
+  --color-violet: #8b5cf6;
+  /* Fond des boutons : assez foncé pour du texte blanc lisible (5,7:1) */
+  --color-violet-deep: #7c3aed;
+  --color-violet-ink: #6d28d9;
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-part: 3px;
+
+  --ease-machined: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-carbon);
+    color: var(--color-titanium);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-violet-deep);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  fieldset {
+    min-width: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Grille de papier millimétré façon logiciel CAO */
+  .bg-blueprint {
+    background-color: var(--color-carbon);
+    background-image:
+      linear-gradient(rgb(46 46 51 / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(46 46 51 / 0.55) 1px, transparent 1px),
+      linear-gradient(rgb(46 46 51 / 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(46 46 51 / 0.22) 1px, transparent 1px);
+    background-size:
+      96px 96px,
+      96px 96px,
+      16px 16px,
+      16px 16px;
+    background-position: -1px -1px;
+  }
+
+  /* Titres : Montserrat très gras, capitales serrées, comme le guide de marque */
+  .display {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  /* Étiquette de section du guide de marque : texte espacé + trait violet */
+  .rule-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+  .rule-label::after {
+    content: "";
+    width: 3.5rem;
+    height: 1px;
+    background: var(--color-violet);
+  }
+
+  /* Le double trait oblique « // » de la marque */
+  .slashes {
+    display: inline-block;
+    width: 2.25rem;
+    height: 1rem;
+    background:
+      linear-gradient(115deg, transparent 0 34%, var(--color-violet) 34% 52%, transparent 52% 62%, var(--color-violet-deep) 62% 80%, transparent 80%);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: var(--radius-part);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 160ms var(--ease-machined),
+      border-color 160ms var(--ease-machined),
+      color 160ms var(--ease-machined);
+  }
+  .btn-primary {
+    background: var(--color-violet-deep);
+    color: white;
+    box-shadow: 0 0 0 1px rgb(139 92 246 / 0.4), 0 10px 30px -12px rgb(124 58 237 / 0.7);
+  }
+  .btn-primary:hover {
+    background: var(--color-violet-ink);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-steel-light);
+    color: var(--color-titanium);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-titanium);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--color-graphite);
+    border: 1px solid var(--color-steel);
+    border-radius: var(--radius-part);
+    color: var(--color-titanium);
+    transition: border-color 160ms;
+  }
+  .field:hover {
+    border-color: var(--color-steel-light);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-violet);
+    box-shadow: 0 0 0 3px rgb(139 92 246 / 0.25);
+  }
+  .field::placeholder {
+    color: #6b6b74;
+  }
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ash) 50%),
+      linear-gradient(135deg, var(--color-ash) 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) 50%,
+      calc(100% - 13px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-titanium);
+  }
+
+  /* Coins de repérage d'un dessin technique */
+  .crop-marks {
+    position: relative;
+  }
+  .crop-marks::before,
+  .crop-marks::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-violet);
+    pointer-events: none;
+  }
+  .crop-marks::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+  .crop-marks::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+
+  .prose-legal p {
+    color: var(--color-ash);
+    line-height: 1.75;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ===== Animation du hero : le plan se trace, puis la plaque se détache ===== */
+.draw {
+  stroke-dasharray: var(--len, 1200);
+  stroke-dashoffset: var(--len, 1200);
+  animation: draw 1.6s var(--ease-machined) forwards;
+  animation-delay: var(--d, 0s);
+}
+.fade-in {
+  opacity: 0;
+  animation: fade 0.6s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+.lift {
+  animation: lift 0.9s var(--ease-machined) forwards;
+  animation-delay: var(--d, 1.8s);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(46px, -46px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .fade-in {
+    animation: none;
+    opacity: 1;
+  }
+  .lift {
+    animation: none;
+    transform: translate(46px, -46px);
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

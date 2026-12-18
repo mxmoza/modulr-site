@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Montserrat, Arial, sans-serif">
+<defs>
+  <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1f1f24" stroke-width="1"/></pattern>
+  <pattern id="G" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g)"/><path d="M100 0H0V100" fill="none" stroke="#2a2a30" stroke-width="1"/></pattern>
+  <radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+  <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z" fill="#a0a0aa"/></marker>
+  <pattern id="hex" width="28" height="48" patternUnits="userSpaceOnUse" patternTransform="scale(1)"><path d="M14 0L28 8V24L14 32L0 24V8Z M14 32V48" fill="none" stroke="#6b6b74" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="#111114"/>
+<rect width="1200" height="900" fill="url(#G)"/>
+<rect width="1200" height="900" fill="url(#glow)"/>
+<g><ellipse cx="280" cy="340" rx="90" ry="30" fill="#16161a" stroke="#6b6b74" stroke-width="3"/><rect x="190" y="300" width="180" height="40" fill="#16161a"/><path d="M190 300V340M370 300V340" stroke="#6b6b74" stroke-width="3"/><ellipse cx="280" cy="300" rx="90" ry="30" fill="#1d1d22" stroke="#e5e7eb" stroke-width="3"/><text x="280" y="308" text-anchor="middle" font-size="22" font-weight="800" fill="#8b5cf6">N52</text><ellipse cx="600" cy="340" rx="90" ry="30" fill="#16161a" stroke="#6b6b74" stroke-width="3"/><rect x="510" y="300" width="180" height="40" fill="#16161a"/><path d="M510 300V340M690 300V340" stroke="#6b6b74" stroke-width="3"/><ellipse cx="600" cy="300" rx="90" ry="30" fill="#1d1d22" stroke="#e5e7eb" stroke-width="3"/><text x="600" y="308" text-anchor="middle" font-size="22" font-weight="800" fill="#8b5cf6">N52</text><ellipse cx="920" cy="340" rx="90" ry="30" fill="#16161a" stroke="#6b6b74" stroke-width="3"/><rect x="830" y="300" width="180" height="40" fill="#16161a"/><path d="M830 300V340M1010 300V340" stroke="#6b6b74" stroke-width="3"/><ellipse cx="920" cy="300" rx="90" ry="30" fill="#1d1d22" stroke="#e5e7eb" stroke-width="3"/><text x="920" y="308" text-anchor="middle" font-size="22" font-weight="800" fill="#8b5cf6">N52</text><ellipse cx="280" cy="600" rx="90" ry="30" fill="#16161a" stroke="#6b6b74" stroke-width="3"/><rect x="190" y="560" width="180" height="40" fill="#16161a"/><path d="M190 560V600M370 560V600" stroke="#6b6b74" stroke-width="3"/><ellipse cx="280" cy="560" rx="90" ry="30" fill="#1d1d22" stroke="#e5e7eb" stroke-width="3"/><text x="280" y="568" text-anchor="middle" font-size="22" font-weight="800" fill="#8b5cf6">N52</text><ellipse cx="600" cy="600" rx="90" ry="30" fill="#16161a" stroke="#6b6b74" stroke-width="3"/><rect x="510" y="560" width="180" height="40" fill="#16161a"/><path d="M510 560V600M690 560V600" stroke="#6b6b74" stroke-width="3"/><ellipse cx="600" cy="560" rx="90" ry="30" fill="#1d1d22" stroke="#e5e7eb" stroke-width="3"/><text x="600" y="568" text-anchor="middle" font-size="22" font-weight="800" fill="#8b5cf6">N52</text><ellipse cx="920" cy="600" rx="90" ry="30" fill="#16161a" stroke="#6b6b74" stroke-width="3"/><rect x="830" y="560" width="180" height="40" fill="#16161a"/><path d="M830 560V600M1010 560V600" stroke="#6b6b74" stroke-width="3"/><ellipse cx="920" cy="560" rx="90" ry="30" fill="#1d1d22" stroke="#e5e7eb" stroke-width="3"/><text x="920" y="568" text-anchor="middle" font-size="22" font-weight="800" fill="#8b5cf6">N52</text>
+
+<g stroke="#a0a0aa" fill="#a0a0aa" font-size="20" font-weight="600">
+<path d="M190 744V776M370 744V776"/>
+<line x1="194" y1="760" x2="366" y2="760" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="222" y="745" width="116" height="30" fill="#111114" stroke="none"/>
+<text x="280" y="767" text-anchor="middle" stroke="none">Ø 12 mm</text></g></g>
+<g font-size="17">
+  <rect x="748" y="808" width="420" height="60" fill="#111114" stroke="#2a2a30"/>
+  <path d="M748 838H1168" stroke="#2a2a30"/>
+  <text x="762" y="829" fill="#e5e7eb" font-weight="700">Aimants néodyme</text>
+  <text x="762" y="859" fill="#a0a0aa" font-size="14">IMAGE TEMPORAIRE · galerie-02.svg</text>
+</g>
+<path d="M28 28h28M28 28v28M1172 28h-28M1172 28v28M28 872h28M28 872v-28" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+</svg>

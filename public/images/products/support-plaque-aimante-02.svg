@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Montserrat, Arial, sans-serif">
+<defs>
+  <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1f1f24" stroke-width="1"/></pattern>
+  <pattern id="G" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g)"/><path d="M100 0H0V100" fill="none" stroke="#2a2a30" stroke-width="1"/></pattern>
+  <radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+  <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z" fill="#a0a0aa"/></marker>
+  <pattern id="hex" width="28" height="48" patternUnits="userSpaceOnUse" patternTransform="scale(1)"><path d="M14 0L28 8V24L14 32L0 24V8Z M14 32V48" fill="none" stroke="#6b6b74" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="#111114"/>
+<rect width="1200" height="900" fill="url(#G)"/>
+<rect width="1200" height="900" fill="url(#glow)"/>
+<g>
+<g transform="translate(200 470) skewY(-12)"><rect x="0" y="0" width="680" height="320" rx="14" fill="#16161a" stroke="#6b6b74" stroke-width="3" /></g>
+<g transform="translate(200 470) skewY(-12)"><rect x="200" y="140" width="60" height="22" rx="11" fill="none" stroke="#6b6b74" stroke-width="2"/><rect x="420" y="140" width="60" height="22" rx="11" fill="none" stroke="#6b6b74" stroke-width="2"/></g>
+<g transform="translate(200 470) skewY(-12)"><circle cx="90" cy="70" r="16" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><circle cx="90" cy="70" r="7.2" fill="#8b5cf6"/></g><g transform="translate(200 470) skewY(-12)"><circle cx="340" cy="70" r="16" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><circle cx="340" cy="70" r="7.2" fill="#8b5cf6"/></g><g transform="translate(200 470) skewY(-12)"><circle cx="590" cy="70" r="16" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><circle cx="590" cy="70" r="7.2" fill="#8b5cf6"/></g><g transform="translate(200 470) skewY(-12)"><circle cx="90" cy="250" r="16" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><circle cx="90" cy="250" r="7.2" fill="#8b5cf6"/></g><g transform="translate(200 470) skewY(-12)"><circle cx="340" cy="250" r="16" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><circle cx="340" cy="250" r="7.2" fill="#8b5cf6"/></g><g transform="translate(200 470) skewY(-12)"><circle cx="590" cy="250" r="16" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><circle cx="590" cy="250" r="7.2" fill="#8b5cf6"/></g>
+<line x1="290" y1="520.869909449698" x2="410" y2="280.869909449698" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 7"/><line x1="790" y1="414.59162861468695" x2="910" y2="174.59162861468695" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 7"/><line x1="290" y1="700.869909449698" x2="410" y2="460.869909449698" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 7"/><line x1="790" y1="594.591628614687" x2="910" y2="354.59162861468695" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 7"/>
+<g transform="translate(320 230) skewY(-12)"><rect x="0" y="0" width="680" height="320" rx="14" fill="#1b1b20" stroke="#e5e7eb" stroke-width="3" /></g>
+<g transform="translate(320 230) skewY(-12)"><rect x="34" y="34" width="612" height="252" rx="8" fill="#141417" stroke="#6b6b74" stroke-width="2"/><text x="340" y="190" text-anchor="middle" font-size="80" font-weight="800" letter-spacing="8" fill="#e5e7eb">MOD 3D</text></g>
+
+<g font-size="20" font-weight="600"><path d="M330 650L120 760" stroke="#8b5cf6" stroke-width="1.5"/><circle cx="330" cy="650" r="4" fill="#8b5cf6"/>
+<text x="130" y="767" text-anchor="start" fill="#e5e7eb">Base fixée au véhicule</text></g>
+
+<g font-size="20" font-weight="600"><path d="M780 260L900 140" stroke="#8b5cf6" stroke-width="1.5"/><circle cx="780" cy="260" r="4" fill="#8b5cf6"/>
+<text x="910" y="147" text-anchor="start" fill="#e5e7eb">Cadre + plaque amovibles</text></g>
+
+<g font-size="20" font-weight="600"><path d="M460 560L560 830" stroke="#8b5cf6" stroke-width="1.5"/><circle cx="460" cy="560" r="4" fill="#8b5cf6"/>
+<text x="570" y="837" text-anchor="start" fill="#e5e7eb">6 × aimants N52</text></g></g>
+<g font-size="17">
+  <rect x="748" y="808" width="420" height="60" fill="#111114" stroke="#2a2a30"/>
+  <path d="M748 838H1168" stroke="#2a2a30"/>
+  <text x="762" y="829" fill="#e5e7eb" font-weight="700">Support de plaque · vue éclatée</text>
+  <text x="762" y="859" fill="#a0a0aa" font-size="14">IMAGE TEMPORAIRE · support-plaque-aimante-02.svg</text>
+</g>
+<path d="M28 28h28M28 28v28M1172 28h-28M1172 28v28M28 872h28M28 872v-28" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+</svg>

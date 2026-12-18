@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Montserrat, Arial, sans-serif">
+<defs>
+  <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1f1f24" stroke-width="1"/></pattern>
+  <pattern id="G" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g)"/><path d="M100 0H0V100" fill="none" stroke="#2a2a30" stroke-width="1"/></pattern>
+  <radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+  <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z" fill="#a0a0aa"/></marker>
+  <pattern id="hex" width="28" height="48" patternUnits="userSpaceOnUse" patternTransform="scale(1)"><path d="M14 0L28 8V24L14 32L0 24V8Z M14 32V48" fill="none" stroke="#6b6b74" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="#111114"/>
+<rect width="1200" height="900" fill="url(#G)"/>
+<rect width="1200" height="900" fill="url(#glow)"/>
+<g>
+<path d="M120 380 C160 280 320 240 600 240 C880 240 1040 280 1080 380 L1100 600 C1060 660 900 690 600 690 C300 690 140 660 100 600 Z" fill="#141417" stroke="#6b6b74" stroke-width="3"/>
+<path d="M170 300 L360 360 L230 380 Z M1030 300 L840 360 L970 380 Z" fill="#0d0d10" stroke="#6b6b74" stroke-width="2"/>
+<path d="M330 380 H870 L830 480 H370 Z" fill="url(#hex)" stroke="#e5e7eb" stroke-width="3"/>
+<path d="M410 540 H790 L760 620 H440 Z" fill="#0b0b0d" stroke="#8b5cf6" stroke-width="3"/>
+<path d="M450 560 H750 M460 580 H740 M470 600 H730" stroke="#8b5cf6" stroke-width="2" opacity=".6"/>
+<path d="M480 780 V650" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#a)" opacity=".9"/><path d="M560 780 V650" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#a)" opacity=".9"/><path d="M640 780 V650" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#a)" opacity=".9"/><path d="M720 780 V650" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#a)" opacity=".9"/>
+
+<g font-size="20" font-weight="600"><path d="M600 580L1060 790" stroke="#8b5cf6" stroke-width="1.5"/><circle cx="600" cy="580" r="4" fill="#8b5cf6"/>
+<text x="1050" y="797" text-anchor="end" fill="#e5e7eb">Conduit vers l'admission</text></g>
+
+<g font-size="20" font-weight="600"><path d="M830 420L980 190" stroke="#8b5cf6" stroke-width="1.5"/><circle cx="830" cy="420" r="4" fill="#8b5cf6"/>
+<text x="990" y="197" text-anchor="start" fill="#e5e7eb">Grille sur mesure</text></g></g>
+<g font-size="17">
+  <rect x="748" y="808" width="420" height="60" fill="#111114" stroke="#2a2a30"/>
+  <path d="M748 838H1168" stroke="#2a2a30"/>
+  <text x="762" y="829" fill="#e5e7eb" font-weight="700">Grille à conduit · vue de face</text>
+  <text x="762" y="859" fill="#a0a0aa" font-size="14">IMAGE TEMPORAIRE · grille-conduit-air-01.svg</text>
+</g>
+<path d="M28 28h28M28 28v28M1172 28h-28M1172 28v28M28 872h28M28 872v-28" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+</svg>
