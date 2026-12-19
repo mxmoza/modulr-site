@@ -15,12 +15,12 @@ export function ProductCard({ product, locale, delay = 0 }: { product: Product; 
 
   return (
     <article data-reveal className="group" style={{ "--delay": `${delay}ms` } as React.CSSProperties}>
-      <Link href={link} className="block overflow-hidden rounded-lg bg-night" tabIndex={-1} aria-hidden="true">
+      <Link href={link} data-reveal="print" className="block overflow-hidden rounded-lg bg-night" style={{ "--delay": `${delay + 150}ms` } as React.CSSProperties} tabIndex={-1} aria-hidden="true">
         <ProductVisual
           src={product.images[0]}
           alt=""
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="aspect-[4/3] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+          className="aspect-[4/3] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:!scale-[1.05]"
         />
       </Link>
       <div className="mt-4 flex items-start justify-between gap-4">

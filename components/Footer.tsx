@@ -90,8 +90,19 @@ export async function Footer({ locale }: { locale: Locale }) {
 
       {/* Mot-symbole géant */}
       <div className="mx-auto flex max-w-[1440px] items-end gap-[3vw] overflow-hidden px-5 sm:px-8 lg:px-14" aria-hidden="true">
-        <LogoMark tone="dark" className="h-[7vw] w-auto shrink-0 lg:h-[6.2rem]" />
-        <span className="font-[family-name:var(--font-montserrat)] text-[13vw] font-semibold leading-[0.8] tracking-[0.04em] text-snow/95 lg:text-[11rem]">{site.name}</span>
+        <span data-reveal="print" className="block shrink-0" style={{ "--layers": 12 } as React.CSSProperties}>
+          <LogoMark tone="dark" className="h-[7vw] w-auto lg:h-[6.2rem]" />
+        </span>
+        <span
+          data-reveal="letters"
+          className="overflow-hidden font-[family-name:var(--font-montserrat)] text-[13vw] font-semibold leading-[0.8] tracking-[0.04em] text-snow/95 lg:text-[11rem]"
+        >
+          {[...site.name].map((c, i) => (
+            <span key={i} className="char" style={{ "--i": i } as React.CSSProperties}>
+              {c}
+            </span>
+          ))}
+        </span>
       </div>
 
       <div className="border-t border-night-line">

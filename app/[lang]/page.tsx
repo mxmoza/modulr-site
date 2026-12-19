@@ -37,22 +37,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className={`${wrap} pt-10 sm:pt-14 lg:pt-20`}>
         <p className="eyebrow fade-up">{h.eyebrow}</p>
         <h1 className="display mt-8 text-[14.5vw] sm:text-[11vw] lg:text-[9.2rem] xl:text-[10.5rem]">
-          <span className="line-mask">
-            <span className="rise" style={delay(80)}>{h.heroLines[0]}</span>
-          </span>
-          <span className="line-mask">
-            <span className="rise" style={delay(200)}>
-              {h.heroLines[1]}
-              <span className="ml-[0.04em] inline-block h-[0.16em] w-[0.16em] bg-accent align-baseline" aria-hidden="true" />
+          {h.heroLines.map((line, i) => (
+            <span key={line} className="print-line" style={{ "--i": i } as React.CSSProperties}>
+              <span className="print-text">
+                {line}
+                {i === h.heroLines.length - 1 && (
+                  <span className="ml-[0.04em] inline-block h-[0.16em] w-[0.16em] bg-accent align-baseline" aria-hidden="true" />
+                )}
+              </span>
+              <span className="nozzle" aria-hidden="true">
+                <i />
+              </span>
             </span>
-          </span>
+          ))}
         </h1>
         <div className="mt-10 flex flex-col gap-8 lg:mt-14 lg:flex-row lg:items-end lg:justify-between">
           <p className="fade-up max-w-xl text-balance text-xl font-medium leading-snug sm:text-2xl text-ink/80" style={delay(450)}>
             {h.heroText}
           </p>
           <div className="fade-up flex flex-wrap items-center gap-x-6 gap-y-3" style={delay(550)}>
-            <a href="#vehicule" className="btn btn-primary">
+            <a href="#vehicule" className="btn btn-primary" data-magnetic>
               {h.heroCta} <span className="arrow" aria-hidden="true">→</span>
             </a>
             <Link href={href(lang, "sur-mesure")} className="link-underline">
@@ -62,8 +66,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
 
         <figure className="fade-up mt-12 lg:mt-16" style={delay(700)}>
-          <div className="bg-grid-night relative overflow-hidden rounded-lg bg-night px-4 py-10 sm:px-10 sm:py-14">
-            <div className="mx-auto max-w-4xl">
+          <div data-progress className="hero-panel bg-grid-night relative -mx-2 overflow-hidden bg-night px-4 py-10 sm:-mx-4 sm:px-10 sm:py-14 lg:-mx-8">
+            <div className="hero-plan mx-auto max-w-4xl">
               <HeroBlueprint locale={lang} caption={h.heroCaption} />
             </div>
             {/* Étiquette « Sur ce véhicule » épinglée sur la pièce */}
@@ -90,8 +94,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ================= BANDEAU DÉFILANT ================= */}
-      <div className="mt-16 overflow-hidden border-y border-line py-5 sm:mt-24 sm:py-7" aria-label={h.marquee.join(", ")} role="img">
-        <div className="animate-marquee flex w-max">
+      <div className="mt-16 overflow-hidden border-y border-line py-5 sm:mt-24 sm:py-7" aria-label={h.marquee.join(", ")} role="img" data-marquee>
+        <div className="flex w-max">
           {[0, 1].map((k) => (
             <ul key={k} className="flex shrink-0 items-center" aria-hidden="true">
               {h.marquee.map((m) => (
@@ -125,6 +129,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* ================= POURQUOI MODULR ================= */}
       <section id="pourquoi" className={`${wrap} pb-20 sm:pb-28`} aria-labelledby="pourquoi-titre">
+        <p className="scrub display-tight mb-20 max-w-6xl text-[2rem] leading-[1.08] sm:mb-28 sm:text-5xl lg:text-[4.25rem]" data-progress>
+          {h.manifesto.split(" ").map((w, i, all) => (
+            <span key={i} className="w" style={{ "--i": i, "--n": all.length } as React.CSSProperties}>
+              {w}{" "}
+            </span>
+          ))}
+        </p>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <h2 id="pourquoi-titre" className="display text-5xl sm:text-7xl">
             <Lines lines={[h.whyTitle]} />
@@ -150,8 +161,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </WhyCard>
           <WhyCard delayMs={200}>
             <div className="flex items-center gap-2">
-              {["#8b5cf6", "#c4b5fd", "#0f1012", "#ffffff", "#9ca3af"].map((c) => (
-                <span key={c} className="h-7 w-7 rounded-full border border-line" style={{ background: c }} />
+              {["#8b5cf6", "#c4b5fd", "#0f1012", "#ffffff", "#9ca3af"].map((c, i) => (
+                <span key={c} className="pop h-7 w-7 rounded-full border border-line" style={{ background: c, "--i": i } as React.CSSProperties} />
               ))}
               <span className="mono ml-2 text-xs font-semibold text-muted">#8B5CF6</span>
             </div>
@@ -241,12 +252,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <blockquote data-reveal className="mt-10 max-w-lg border-l-2 border-accent pl-5 text-lg text-snow/85">
               {h.customQuote}
             </blockquote>
-            <Link data-reveal href={`${href(lang, "sur-mesure")}#demande`} className="btn btn-light mt-10">
+            <Link data-reveal data-magnetic href={`${href(lang, "sur-mesure")}#demande`} className="btn btn-light mt-10">
               {h.customCta} <span className="arrow" aria-hidden="true">→</span>
             </Link>
           </div>
-          <figure data-reveal="clip">
-            <div className="overflow-hidden rounded-lg">
+          <figure>
+            <div data-reveal="print" className="overflow-hidden rounded-lg">
               <ProductVisual src="/images/products/grille-conduit-air-02.svg" alt="" sizes="(min-width: 1024px) 50vw, 100vw" className="scroll-zoom" />
             </div>
             <figcaption className="mono mt-3 text-[0.7rem] font-semibold text-fog">{h.customFig}</figcaption>
@@ -270,7 +281,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             const target = list.length === 1 ? href(lang, productPath(list[0])) : `${href(lang)}#vehicule`;
             return (
               <li key={c.id} data-reveal style={delay(i * 100)} className="border-b border-line">
-                <Link href={target} className="group flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 sm:py-8">
+                <Link href={target} className="row-print group flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 sm:py-8">
                   <span className="display flex items-center text-4xl transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3 sm:text-6xl lg:text-7xl">
                     {c.title}
                     <span className="ml-4 text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true">
@@ -335,14 +346,10 @@ function CadDrawing() {
         <line x1="410" y1="20" x2="410" y2="260" />
       </g>
       <g fill="none" stroke="#0f1012" strokeWidth="1.6">
-        <path d="M150 50 H440 L380 220 H90 Z" />
-        <path d="M172 72 H408 L360 198 H124 Z" />
-        <line x1="90" y1="240" x2="380" y2="240" />
-        <line x1="90" y1="232" x2="90" y2="248" />
-        <line x1="380" y1="232" x2="380" y2="248" />
-        <line x1="460" y1="50" x2="460" y2="220" />
-        <line x1="452" y1="50" x2="468" y2="50" />
-        <line x1="452" y1="220" x2="468" y2="220" />
+        <path className="trace" pathLength={1} d="M150 50 H440 L380 220 H90 Z" />
+        <path className="trace" pathLength={1} style={{ "--t": "350ms" } as React.CSSProperties} d="M172 72 H408 L360 198 H124 Z" />
+        <path className="trace" pathLength={1} style={{ "--t": "700ms" } as React.CSSProperties} d="M90 232 V248 M90 240 H380 M380 232 V248" />
+        <path className="trace" pathLength={1} style={{ "--t": "850ms" } as React.CSSProperties} d="M452 50 H468 M460 50 V220 M452 220 H468" />
       </g>
       {[
         [150, 50],
@@ -350,7 +357,7 @@ function CadDrawing() {
         [380, 220],
         [90, 220],
       ].map(([x, y]) => (
-        <circle key={`${x}${y}`} cx={x} cy={y} r="6" fill="#f3f2ef" stroke="#7c3aed" strokeWidth="2" />
+        <circle key={`${x}${y}`} cx={x} cy={y} r="6" fill="#f3f2ef" stroke="#7c3aed" strokeWidth="2" className="pop" style={{ transformBox: "fill-box", transformOrigin: "center", "--i": 4 } as React.CSSProperties} />
       ))}
       {[
         [205, 92],
@@ -360,7 +367,7 @@ function CadDrawing() {
         [255, 178],
         [340, 178],
       ].map(([x, y]) => (
-        <circle key={`m${x}${y}`} cx={x} cy={y} r="7" fill="none" stroke="#8b5cf6" strokeWidth="1.5" />
+        <circle key={`m${x}${y}`} cx={x} cy={y} r="7" fill="none" stroke="#8b5cf6" strokeWidth="1.5" className="trace" pathLength={1} style={{ "--t": "1000ms" } as React.CSSProperties} />
       ))}
       <g fontFamily="var(--font-jetbrains), monospace" fontSize="12" fontWeight="600" fill="#55575d">
         <text x="235" y="262" textAnchor="middle">305 mm</text>

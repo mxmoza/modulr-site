@@ -52,6 +52,8 @@ const fr = {
     heroCaption: "Plan du support de plaque aimanté : la base fixée au véhicule et le cadre amovible avec ses aimants",
     marquee: ["Modélisation CAO", "Impression 3D", "Supports de plaque aimantés", "Grilles à conduit d'air", "Pièces sur mesure", "Audi", "Volkswagen", "Honda", "Subaru", "Hyundai N", "BMW"],
     whyEyebrow: "Dessiné et imprimé à l'atelier",
+    manifesto:
+      "Chaque pièce part d'un modèle 3D construit à partir de mesures réelles, puis s'imprime couche par couche dans le matériau que vous choisissez.",
     whyTitle: "Pourquoi MODULR",
     whyCad: { title: "Chaque pièce part d'un modèle CAO.", text: "Modélisée, imprimée et finie dans notre atelier : nous contrôlons l'ajustement et la qualité de bout en bout." },
     whyMin: { big: "1+", title: "Aucun minimum", text: "Une seule pièce ou une petite série, produite avec la même rigueur." },

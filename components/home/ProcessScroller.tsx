@@ -65,7 +65,7 @@ export function ProcessScroller({ eyebrow, steps }: { eyebrow: string; steps: St
               refs.current[i] = el;
             }}
             data-step={i}
-            data-reveal="clip"
+            data-reveal="print"
             className="relative overflow-hidden rounded-lg bg-night"
           >
             <ProductVisual src={s.src} alt={s.fig} sizes="(min-width: 1024px) 50vw, 100vw" className="scroll-zoom" />

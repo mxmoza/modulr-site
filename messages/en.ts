@@ -50,6 +50,8 @@ const en: typeof fr = {
     heroCaption: "Drawing of the magnetic plate mount: the base fixed to the vehicle and the removable frame with its magnets",
     marquee: ["CAD modeling", "3D printing", "Magnetic plate mounts", "Ducted grilles", "Custom parts", "Audi", "Volkswagen", "Honda", "Subaru", "Hyundai N", "BMW"],
     whyEyebrow: "Designed and printed in-house",
+    manifesto:
+      "Every part starts as a 3D model built from real measurements, then prints layer by layer in the material you choose.",
     whyTitle: "Why MODULR",
     whyCad: { title: "Every part starts as a CAD model.", text: "Modeled, printed and finished in our shop, so fit and quality stay in our hands." },
     whyMin: { big: "1+", title: "No minimum", text: "A single part or a small batch, produced with the same rigor." },
