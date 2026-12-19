@@ -42,7 +42,12 @@ export async function POST(request: Request) {
     html: `<h2 style="font-family:Arial,sans-serif">Demande de pièce sur mesure</h2>${rows([
       ["Véhicule", vehicle],
       ["Pièce", idea],
-      ["Mesures", str(form.get("measurements"), 2000)],
+      ["Largeur (mm)", str(form.get("m-largeur"), 8)],
+      ["Hauteur (mm)", str(form.get("m-hauteur"), 8)],
+      ["Profondeur (mm)", str(form.get("m-profondeur"), 8)],
+      ["Entraxe fixations (mm)", str(form.get("m-entraxe"), 8)],
+      ["Diamètre des trous (mm)", str(form.get("m-diametre"), 8)],
+      ["Autres mesures", str(form.get("measurements"), 2000)],
       ["Budget", str(form.get("budget"), 60)],
       ["Nom", name],
       ["Courriel", email],

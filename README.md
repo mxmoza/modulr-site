@@ -146,6 +146,18 @@ Tu reçois un courriel par commande, avec le détail des options, le sous-total 
 
 Le panier est gardé dans le navigateur (`localStorage`). Un champ piège invisible filtre les robots.
 
+### Demandes sur mesure : photos + mesures
+
+La page `/fr/sur-mesure` guide le client en trois étapes avant le formulaire (`components/custom/CustomGuide.tsx`) :
+
+1. **Les photos** : liste des vues à prendre (ensemble, face/profil, fixations, pièce d'origine, ruban à mesurer visible).
+2. **Les mesures** : schéma L / H / P / E / Ø et champs en millimètres dans le formulaire (largeur, hauteur, profondeur, entraxe des fixations, diamètre des trous), plus un champ libre.
+3. **L'envoi** : le formulaire (photos en pièces jointes), ou un bouton « Écrire par courriel » qui ouvre la messagerie du client avec un objet et un modèle de message déjà remplis.
+
+Tu reçois un courriel avec chaque mesure sur sa propre ligne, prêt à reporter dans ton logiciel 3D.
+
+**Ton adresse courriel** : remplace `email: TODO` dans `config/site.ts` par ton adresse (ex. `email: "info@ton-domaine.ca"`). Elle sert à la fois au bouton « Écrire par courriel », au pied de page et, si `ORDER_EMAIL_TO` n'est pas défini, de destinataire des formulaires. Tant qu'elle n'est pas remplie, le bouton affiche « [À COMPLÉTER] ».
+
 ---
 
 ## 7. Activer le paiement Stripe (phase 2, déjà préparé)

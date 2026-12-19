@@ -20,13 +20,13 @@
 <path d="M260 774V806M940 774V806"/>
 <line x1="264" y1="790" x2="936" y2="790" marker-start="url(#a)" marker-end="url(#a)"/>
 <rect x="542" y="775" width="116" height="30" fill="#111114" stroke="none"/>
-<text x="600" y="797" text-anchor="middle" stroke="none">Tes mesures</text></g>
+<text x="600" y="797" text-anchor="middle" stroke="none">Vos mesures</text></g>
 
 <g stroke="#a0a0aa" fill="#a0a0aa" font-size="20" font-weight="600">
 <path d="M1014 280H1046M1014 510H1046"/>
 <line x1="1030" y1="284" x2="1030" y2="506" marker-start="url(#a)" marker-end="url(#a)"/>
 <rect x="1015" y="337" width="30" height="116" fill="#111114" stroke="none"/>
-<text x="1030" y="395" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 1030 395)" stroke="none">Tes mesures</text></g>
+<text x="1030" y="395" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 1030 395)" stroke="none">Vos mesures</text></g>
 
 <g font-size="20" font-weight="600"><path d="M840 395L980 190" stroke="#8b5cf6" stroke-width="1.5"/><circle cx="840" cy="395" r="4" fill="#8b5cf6"/>
 <text x="970" y="197" text-anchor="end" fill="#e5e7eb">Points d'ancrage d'origine</text></g>

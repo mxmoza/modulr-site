@@ -1,5 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
+import { site } from "@/config/site";
 
 type Attachment = { filename: string; content: Buffer };
 
@@ -11,13 +12,14 @@ type Mail = {
 };
 
 /**
- * Envoie un courriel à la boutique (ORDER_EMAIL_TO) via Resend.
+ * Envoie un courriel à l'entreprise (ORDER_EMAIL_TO, ou à défaut site.email) via Resend.
  * Sans RESEND_API_KEY (en local), le message est affiché dans la console
  * du serveur pour que le site reste testable.
  */
 export async function sendToShop(mail: Mail): Promise<{ ok: boolean; dev?: boolean }> {
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.ORDER_EMAIL_TO;
+  // Destinataire : ORDER_EMAIL_TO, sinon le courriel de config/site.ts.
+  const to = process.env.ORDER_EMAIL_TO || (site.email.includes("@") ? site.email : undefined);
   const from = process.env.EMAIL_FROM ?? "MODULR <onboarding@resend.dev>";
 
   if (!key || !to) {

@@ -48,7 +48,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </span>
         </h1>
         <div className="mt-10 flex flex-col gap-8 lg:mt-14 lg:flex-row lg:items-end lg:justify-between">
-          <p className="fade-up max-w-md text-lg font-medium leading-relaxed text-ink/80" style={delay(450)}>
+          <p className="fade-up max-w-xl text-balance text-xl font-medium leading-snug sm:text-2xl text-ink/80" style={delay(450)}>
             {h.heroText}
           </p>
           <div className="fade-up flex flex-wrap items-center gap-x-6 gap-y-3" style={delay(550)}>
@@ -224,23 +224,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p data-reveal className="mt-8 max-w-lg text-lg leading-relaxed text-fog">
               {h.customText}
             </p>
-            <ul className="mt-10 border-t border-night-line">
-              {h.customRows.map((r, i) => (
+            <ol className="mt-10 border-t border-night-line">
+              {h.customSteps.map((r, i) => (
                 <li
                   key={r.title}
                   data-reveal="left"
                   style={delay(i * 90)}
-                  className="flex flex-wrap items-center justify-between gap-2 border-b border-night-line py-4"
+                  className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-night-line py-4 sm:grid-cols-[3rem_auto_1fr]"
                 >
+                  <span className="mono text-xs font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
                   <span className="font-semibold">{r.title}</span>
-                  <span className="mono text-xs font-semibold text-fog">{r.note}</span>
+                  <span className="col-start-2 text-sm text-fog sm:col-start-3 sm:text-right">{r.note}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
             <blockquote data-reveal className="mt-10 max-w-lg border-l-2 border-accent pl-5 text-lg text-snow/85">
               {h.customQuote}
             </blockquote>
-            <Link data-reveal href={href(lang, "sur-mesure")} className="btn btn-light mt-10">
+            <Link data-reveal href={`${href(lang, "sur-mesure")}#demande`} className="btn btn-light mt-10">
               {h.customCta} <span className="arrow" aria-hidden="true">→</span>
             </Link>
           </div>

@@ -100,7 +100,36 @@ export function CustomForm({ locale }: { locale: Locale }) {
         <Field label={d.custom.idea} hint={d.custom.ideaHint} required>
           <textarea name="idea" required rows={5} className="field" />
         </Field>
-        <Field label={d.custom.measurements} hint={d.custom.measurementsHint} optionalLabel={opt}>
+        <div>
+          <span className="label">
+            {d.custom.measurements} ({d.custom.measuresUnit}) <span className="font-normal text-muted">({opt})</span>
+          </span>
+          <p className="mb-3 text-xs text-muted">{d.custom.measuresIntro}</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {d.custom.measures.map((m) => (
+              <label key={m.id} className="block">
+                <span className="mb-1 flex items-baseline gap-1.5 text-xs font-semibold">
+                  <span className="mono text-accent-ink">{m.key}</span>
+                  <span className="text-muted">{m.label}</span>
+                </span>
+                <span className="relative block">
+                  <input
+                    name={`m-${m.id}`}
+                    inputMode="decimal"
+                    pattern="[0-9]+([.,][0-9]+)?"
+                    maxLength={8}
+                    className="field tabular pr-11"
+                    aria-label={`${m.label} (${d.custom.measuresUnit})`}
+                  />
+                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted" aria-hidden="true">
+                    {d.custom.measuresUnit}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <Field label={d.custom.measuresOther} hint={d.custom.measuresOtherHint} optionalLabel={opt}>
           <textarea name="measurements" rows={3} className="field" />
         </Field>
 

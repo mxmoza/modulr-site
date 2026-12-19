@@ -3,6 +3,7 @@ import { getDictionary, hasLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { CustomForm } from "@/components/forms/CustomForm";
+import { CustomGuide } from "@/components/custom/CustomGuide";
 import { ProductVisual } from "@/components/ProductVisual";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/sur-mesure">) {
@@ -19,7 +20,8 @@ export default async function CustomPage({ params }: PageProps<"/[lang]/sur-mesu
   return (
     <>
       <PageHeader title={d.custom.title} intro={d.custom.intro} />
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 py-12 sm:py-16 lg:grid-cols-12 lg:px-14">
+      <CustomGuide locale={lang} />
+      <div id="demande" className="scroll-mt-24 mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 py-12 sm:py-16 lg:grid-cols-12 lg:px-14">
         <aside className="lg:col-span-4 lg:order-2">
           <div className="space-y-8 lg:sticky lg:top-24">
             <ol className="space-y-0">
@@ -41,6 +43,8 @@ export default async function CustomPage({ params }: PageProps<"/[lang]/sur-mesu
           </div>
         </aside>
         <div className="lg:col-span-8">
+          <p className="eyebrow mb-4">04</p>
+          <h2 className="display-tight mb-10 text-3xl sm:text-4xl">{d.custom.formTitle}</h2>
           <CustomForm locale={lang} />
         </div>
       </div>
