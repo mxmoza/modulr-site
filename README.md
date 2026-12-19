@@ -196,8 +196,9 @@ Les textes légaux sont une base de départ rédigée pour le Québec (Loi sur l
 ## 10. Design
 
 - **Direction** : atelier clair et éditorial. Fond papier `#f3f2ef`, encre `#0f1012`, filets fins `#d6d5d0`, sections « nuit » en noir carbone, un seul accent : le violet de la marque `#8b5cf6` (`#7c3aed` pour le texte et les boutons violets). Tout est en haut de `app/globals.css`.
-- **Typo** : Archivo élargi pour les titres, Instrument Sans pour le texte, JetBrains Mono pour les petites étiquettes techniques.
-- **Logo** : `components/Logo.tsx`, un « M » italique en quatre traits (jambes violettes, V acier). Version claire et foncée.
+- **Typo** : Archivo élargi pour les titres, Montserrat pour le mot-symbole MODULR, Instrument Sans pour le texte, JetBrains Mono pour les petites étiquettes techniques.
+- **Logo** : `components/Logo.tsx`, reproduit du guide de marque : un M de côté formé d'un chevron violet, d'une diagonale acier et d'un bloc violet, suivi du mot-symbole MODULR en Montserrat. Version claire et foncée.
+- **Ton** : vouvoiement, vocabulaire professionnel (« voiture », « véhicule », « automobile »).
 - **Animations au défilement** : ajoute `data-reveal` à n'importe quel élément pour qu'il apparaisse en montant (`data-reveal="clip"` pour une image qui s'ouvre, `"left"` pour glisser de la gauche). Les titres en lignes passent par `<Lines>`. La section « Du modèle à la pièce » garde ses étapes collées à l'écran pendant que les visuels défilent. Tout est désactivé si « réduire les animations » est actif dans le système.
 - **Véhicules** : `data/vehicles.ts` contient la liste du sélecteur (marques, modèles, plages d'années). Ajoute une ligne pour ajouter un véhicule. Le véhicule choisi est gardé sur l'appareil et pré-remplit le formulaire sur mesure.
 - Pensé mobile d'abord. Lighthouse mobile en local (accueil) : 93 en performance, 100 en accessibilité, bonnes pratiques et SEO.

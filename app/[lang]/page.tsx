@@ -66,7 +66,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="mx-auto max-w-4xl">
               <HeroBlueprint locale={lang} caption={h.heroCaption} />
             </div>
-            {/* Étiquette « Sur ce char » épinglée sur la pièce */}
+            {/* Étiquette « Sur ce véhicule » épinglée sur la pièce */}
             <span className="pulse-dot absolute left-[56%] top-[44%] hidden h-4 w-4 rounded-full border-2 border-white bg-white/30 text-white sm:block" aria-hidden="true" />
             <Link
               href={href(lang, productPath(plate))}

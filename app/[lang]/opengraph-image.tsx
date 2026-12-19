@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
 
 /** Image de partage (Instagram, Facebook, iMessage…), générée au build. */
-export const alt = `${site.name}, pièces auto imprimées en 3D`;
+export const alt = `${site.name}, pièces automobiles imprimées en 3D`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -12,7 +12,7 @@ export function generateStaticParams() {
 
 export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const title = lang === "en" ? "3D-printed car parts, designed for your car." : "Pièces auto imprimées en 3D, dessinées pour ton char.";
+  const title = lang === "en" ? "3D-printed automotive parts. Engineered to fit." : "Pièces automobiles imprimées en 3D, conçues pour votre véhicule.";
   return new ImageResponse(
     (
       <div

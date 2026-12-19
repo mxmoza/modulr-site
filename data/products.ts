@@ -73,11 +73,11 @@ export const products: Product[] = [
     categorie: "plaques",
     prix: 59.99,
     descriptionCourte: {
-      fr: "Ta plaque s'enlève et se remet en quelques secondes, sans outil. Parfait pour les photos, les car shows et le lave-auto.",
-      en: "Your plate comes off and goes back on in seconds, no tools. Made for photos, car shows and the car wash.",
+      fr: "La plaque se retire et se replace en quelques secondes, sans outil. Idéal pour les séances photo, les expositions automobiles et le lave-auto.",
+      en: "The plate comes off and goes back on in seconds, with no tools. Ideal for photo shoots, car shows and the car wash.",
     },
     descriptionLongue: {
-      fr: "Une base se visse dans les trous de plaque existants (ou sur le pare-chocs) et un cadre vient s'y coller grâce à des aimants néodyme encastrés dans la pièce. Pour une photo ou un meet, tu tires sur la plaque et elle part. Tu la remets, elle se recentre toute seule. L'option verrou empêche quiconque de partir avec : sans la goupille ou la vis cachée, le cadre ne sort pas. Imprimé en ASA, un plastique qui encaisse le soleil, la chaleur de l'été et le sel de l'hiver.",
+      fr: "Une base se visse dans les trous de plaque existants (ou sur le pare-chocs) et un cadre vient s'y coller grâce à des aimants néodyme encastrés dans la pièce. Pour une photo ou un événement, la plaque se retire d'un geste et se recentre d'elle-même à la remise en place. L'option verrou prévient le vol : sans la goupille ou la vis dissimulée, le cadre reste solidaire de la base. Fabriqué en ASA, un plastique qui résiste au soleil, à la chaleur estivale et au sel de déglaçage.",
       en: "A base screws into your existing plate holes (or onto the bumper) and a frame snaps onto it with neodymium magnets embedded in the part. For a photo or a meet, pull the plate and it comes off. Put it back and it centers itself. The lock option stops anyone from walking away with it: without the pin or the hidden screw, the frame stays put. Printed in ASA, a plastic that handles sun, summer heat and winter salt.",
     },
     caracteristiques: [
@@ -105,7 +105,7 @@ export const products: Product[] = [
           { id: "noir-mat", label: { fr: "Noir mat", en: "Matte black" }, pastille: "#151517" },
           { id: "gris", label: { fr: "Gris acier", en: "Steel grey" }, pastille: "#55555c" },
           { id: "carbone", label: { fr: "Fini carbone", en: "Carbon finish" }, pastille: "repeating-linear-gradient(45deg,#1b1b1f 0 3px,#2c2c33 3px 6px)", prixDelta: 8 },
-          { id: "custom", label: { fr: "Couleur custom (précise-la en commentaire)", en: "Custom color (add it in the notes)" }, pastille: "conic-gradient(#8b5cf6,#e5e7eb,#2e2e33,#8b5cf6)", prixDelta: 10 },
+          { id: "custom", label: { fr: "Couleur personnalisée (à préciser en commentaire)", en: "Custom color (add it in the notes)" }, pastille: "conic-gradient(#8b5cf6,#e5e7eb,#2e2e33,#8b5cf6)", prixDelta: 10 },
         ],
       },
       {
@@ -152,15 +152,15 @@ export const products: Product[] = [
     prix: 249,
     prixAPartirDe: true,
     descriptionCourte: {
-      fr: "Une grille dessinée pour ton véhicule, avec un conduit dans le bas qui amène plus d'air frais vers ton admission ou ton intercooler.",
+      fr: "Une calandre conçue pour votre véhicule, dotée d'un conduit inférieur qui dirige davantage d'air frais vers l'admission ou le refroidisseur intermédiaire.",
       en: "A grille designed for your vehicle, with a lower duct that brings more fresh air to your intake or intercooler.",
     },
     descriptionLongue: {
-      fr: "On part des cotes de ton modèle exact pour dessiner une grille (ou un insert) qui s'installe sur les points d'ancrage d'origine. Dans le bas, une ouverture et un conduit canalisent l'air vers ton admission ou ton intercooler au lieu de le laisser se perdre derrière le pare-chocs. Elle est conçue pour amener plus d'air frais vers ton admission. On ne promet pas de gain de puissance chiffré : ça dépend de ton montage. Imprimée en ASA ou en nylon renforcé de fibre de carbone (PA-CF) pour tenir la chaleur du compartiment moteur et les impacts de gravier.",
+      fr: "La grille (ou l'insert) est conçue à partir des cotes exactes de votre modèle et se fixe sur les points d'ancrage d'origine. Dans sa partie inférieure, une ouverture et un conduit canalisent l'air vers l'admission ou le refroidisseur intermédiaire, plutôt que de le laisser se perdre derrière le pare-chocs. Elle est conçue pour amener plus d'air frais vers votre admission. Nous n'annonçons aucun gain de puissance chiffré : le résultat dépend de votre configuration. Fabriquée en ASA ou en nylon renforcé de fibre de carbone (PA-CF) pour résister à la chaleur du compartiment moteur et aux projections de gravier.",
       en: "We start from your exact model's dimensions to design a grille (or insert) that bolts to the factory mounting points. At the bottom, an opening and a duct channel air toward your intake or intercooler instead of letting it spill behind the bumper. It's designed to bring more fresh air to your intake. We don't promise a horsepower number: that depends on your setup. Printed in ASA or carbon-fiber-reinforced nylon (PA-CF) to handle engine bay heat and gravel hits.",
     },
     caracteristiques: [
-      { fr: "Conçue sur mesure pour ta marque, ton modèle et ton année", en: "Custom-designed for your make, model and year" },
+      { fr: "Conçue sur mesure pour votre marque, votre modèle et votre année", en: "Custom-designed for your make, model and year" },
       { fr: "Ouverture et conduit inférieurs dirigés vers l'admission", en: "Lower opening and duct aimed at the intake" },
       { fr: "Se fixe sur les points d'ancrage d'origine", en: "Mounts to the factory attachment points" },
       { fr: "Résiste à la chaleur du compartiment moteur", en: "Handles engine bay heat" },
@@ -223,11 +223,11 @@ export const products: Product[] = [
     categorie: "sur-mesure",
     prix: null,
     descriptionCourte: {
-      fr: "Un support, un cache, un adaptateur qui n'existe nulle part ? Décris ton idée, on la modélise et on l'imprime.",
+      fr: "Un support, un cache, un adaptateur introuvable sur le marché ? Décrivez votre besoin : nous le modélisons et le fabriquons.",
       en: "A bracket, a cover, an adapter that doesn't exist anywhere? Describe your idea, we'll model it and print it.",
     },
     descriptionLongue: {
-      fr: "Tu nous envoies ton idée, ton véhicule, des photos et quelques mesures. On te revient avec une soumission : prix et matériau conseillé. Si tu acceptes, on modélise la pièce en CAO, on t'envoie un aperçu, puis on imprime.",
+      fr: "Vous nous transmettez votre idée, votre véhicule, des photos et quelques mesures. Nous vous répondons avec une soumission indiquant le prix et le matériau recommandé. Après acceptation, nous modélisons la pièce en CAO, vous envoyons un aperçu, puis lançons la fabrication.",
       en: "Send us your idea, your vehicle, some photos and a few measurements. We get back to you with a quote: price and recommended material. If you accept, we model the part in CAD, send you a preview, then print it.",
     },
     caracteristiques: [
