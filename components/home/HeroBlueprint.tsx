@@ -33,7 +33,7 @@ export function HeroBlueprint({ locale, caption }: { locale: Locale; caption: st
         className="h-auto w-full"
         role="img"
         aria-label={caption}
-        fontFamily="var(--font-montserrat), sans-serif"
+        fontFamily="var(--font-jetbrains), monospace"
       >
         <defs>
           <radialGradient id="hb-glow" cx="50%" cy="55%" r="55%">
@@ -126,7 +126,7 @@ export function HeroBlueprint({ locale, caption }: { locale: Locale; caption: st
           <line x1={bx} y1={by + h + 14} x2={bx} y2={by + h + 46} />
           <line x1={bx + w} y1={by + h + 14} x2={bx + w} y2={by + h + 46} />
           <line x1={bx + 4} y1={by + h + 36} x2={bx + w - 4} y2={by + h + 36} markerStart="url(#hb-arrow)" markerEnd="url(#hb-arrow)" />
-          <rect x={bx + w / 2 - 44} y={by + h + 26} width="88" height="20" fill="#0a0a0a" stroke="none" />
+          <rect x={bx + w / 2 - 44} y={by + h + 26} width="88" height="20" fill="#0f1012" stroke="none" />
           <text x={bx + w / 2} y={by + h + 41} textAnchor="middle" fontSize="13" fontWeight="600" stroke="none">
             305 mm
           </text>
@@ -134,7 +134,7 @@ export function HeroBlueprint({ locale, caption }: { locale: Locale; caption: st
           <line x1={bx - 14} y1={by} x2={bx - 46} y2={by} />
           <line x1={bx - 14} y1={by + h} x2={bx - 46} y2={by + h} />
           <line x1={bx - 36} y1={by + 4} x2={bx - 36} y2={by + h - 4} markerStart="url(#hb-arrow)" markerEnd="url(#hb-arrow)" />
-          <rect x={bx - 46} y={by + h / 2 - 34} width="20" height="68" fill="#0a0a0a" stroke="none" />
+          <rect x={bx - 46} y={by + h / 2 - 34} width="20" height="68" fill="#0f1012" stroke="none" />
           <text
             x={bx - 31}
             y={by + h / 2}

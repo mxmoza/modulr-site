@@ -19,15 +19,15 @@ export default async function CustomPage({ params }: PageProps<"/[lang]/sur-mesu
   return (
     <>
       <PageHeader title={d.custom.title} intro={d.custom.intro} />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 sm:py-16 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 py-12 sm:py-16 lg:grid-cols-12 lg:px-14">
         <aside className="lg:col-span-4 lg:order-2">
           <div className="space-y-8 lg:sticky lg:top-24">
             <ol className="space-y-0">
               {d.custom.steps.map((step, i) => (
-                <li key={step} className="relative border-l border-steel pb-7 pl-8 last:pb-0">
+                <li key={step} className="relative border-l border-line pb-7 pl-8 last:pb-0">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[13px] top-0 flex h-[26px] w-[26px] items-center justify-center rounded-full border border-violet bg-carbon text-xs font-bold text-violet"
+                    className="absolute -left-[13px] top-0 flex h-[26px] w-[26px] items-center justify-center rounded-full border border-accent bg-paper text-xs font-bold text-accent-ink"
                   >
                     {i + 1}
                   </span>
@@ -35,7 +35,7 @@ export default async function CustomPage({ params }: PageProps<"/[lang]/sur-mesu
                 </li>
               ))}
             </ol>
-            <div className="hidden border border-steel lg:block">
+            <div className="hidden border border-line lg:block">
               <ProductVisual src="/images/products/piece-sur-mesure-01.svg" alt="" sizes="33vw" />
             </div>
           </div>

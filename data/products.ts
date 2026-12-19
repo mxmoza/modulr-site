@@ -3,7 +3,7 @@
  *
  * Pour ajouter un produit : copie une entrée existante, change l'id, le slug
  * et les textes, puis ajoute tes images dans /public/images/products/.
- * La boutique, la page produit, le sitemap, le panier et le paiement
+ * Le sélecteur de véhicule, la page produit, le sitemap, le panier et le paiement
  * se mettent à jour tout seuls.
  *
  * Les prix sont en dollars canadiens (CAD), avant taxes.
@@ -56,7 +56,6 @@ export type Product = {
   images: string[];
   /** Fichier .glb dans /public/models. Affiché seulement s'il existe. */
   modele3d?: string;
-  delaiFabrication: Localized;
   statut: Statut;
   /** Cotes affichées dans le cartouche technique de la fiche. */
   cotes?: { label: Localized; valeur: string }[];
@@ -134,7 +133,6 @@ export const products: Product[] = [
       "/images/products/support-plaque-aimante-03.svg",
     ],
     modele3d: "/models/support-plaque-aimante.glb",
-    delaiFabrication: { fr: "3 à 5 jours ouvrables", en: "3 to 5 business days" },
     statut: "disponible",
     cotes: [
       { label: { fr: "Plaque", en: "Plate" }, valeur: "305 × 152 mm" },
@@ -211,7 +209,6 @@ export const products: Product[] = [
       "/images/products/grille-conduit-air-02.svg",
       "/images/products/grille-conduit-air-03.svg",
     ],
-    delaiFabrication: { fr: "2 à 3 semaines (modélisation + impression)", en: "2 to 3 weeks (modeling + printing)" },
     statut: "sur-commande",
     cotes: [
       { label: { fr: "Conduit", en: "Duct" }, valeur: "Ø 76 mm" },
@@ -230,8 +227,8 @@ export const products: Product[] = [
       en: "A bracket, a cover, an adapter that doesn't exist anywhere? Describe your idea, we'll model it and print it.",
     },
     descriptionLongue: {
-      fr: "Tu nous envoies ton idée, ton véhicule, des photos et quelques mesures. On te revient avec une soumission : prix, matériau conseillé et délai. Si tu acceptes, on modélise la pièce en CAO, on t'envoie un aperçu, puis on imprime.",
-      en: "Send us your idea, your vehicle, some photos and a few measurements. We get back to you with a quote: price, recommended material and lead time. If you accept, we model the part in CAD, send you a preview, then print it.",
+      fr: "Tu nous envoies ton idée, ton véhicule, des photos et quelques mesures. On te revient avec une soumission : prix et matériau conseillé. Si tu acceptes, on modélise la pièce en CAO, on t'envoie un aperçu, puis on imprime.",
+      en: "Send us your idea, your vehicle, some photos and a few measurements. We get back to you with a quote: price and recommended material. If you accept, we model the part in CAD, send you a preview, then print it.",
     },
     caracteristiques: [
       { fr: "Soumission gratuite", en: "Free quote" },
@@ -242,7 +239,6 @@ export const products: Product[] = [
     variantes: [],
     vehiculesCompatibles: "universel",
     images: ["/images/products/piece-sur-mesure-01.svg"],
-    delaiFabrication: { fr: "Selon la pièce, confirmé dans la soumission", en: "Depends on the part, confirmed in the quote" },
     statut: "disponible",
   },
 ];
@@ -255,27 +251,23 @@ export function getProductById(id: string): Product | undefined {
   return products.find((p) => p.id === id);
 }
 
-/** Toutes les marques / modèles présents dans le catalogue, pour les filtres. */
-export function vehicleIndex() {
-  const map = new Map<string, Map<string, [number, number]>>();
-  for (const p of products) {
-    if (p.vehiculesCompatibles === "universel") continue;
-    for (const v of p.vehiculesCompatibles) {
-      const models = map.get(v.marque) ?? new Map();
-      const prev = models.get(v.modele);
-      models.set(
-        v.modele,
-        prev ? [Math.min(prev[0], v.annees[0]), Math.max(prev[1], v.annees[1])] : v.annees,
-      );
-      map.set(v.marque, models);
-    }
-  }
-  return [...map.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([marque, models]) => ({
-      marque,
-      modeles: [...models.entries()]
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([modele, annees]) => ({ modele, annees })),
-    }));
+/** Pièces conçues pour un véhicule précis (marque + modèle + année). */
+export function partsForVehicle(v: { annee: number; marque: string; modele: string }): Product[] {
+  return products.filter(
+    (p) =>
+      p.vehiculesCompatibles !== "universel" &&
+      p.vehiculesCompatibles.some(
+        (c) => c.marque === v.marque && c.modele === v.modele && v.annee >= c.annees[0] && v.annee <= c.annees[1],
+      ),
+  );
+}
+
+/** Pièces qui s'installent sur tous les véhicules (hors sur mesure). */
+export function universalParts(): Product[] {
+  return products.filter((p) => p.vehiculesCompatibles === "universel" && p.categorie !== "sur-mesure");
+}
+
+/** Lien vers la fiche d'une pièce (sans préfixe de langue). */
+export function productPath(p: Product): string {
+  return p.categorie === "sur-mesure" ? "sur-mesure" : `pieces/${p.slug}`;
 }

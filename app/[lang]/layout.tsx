@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Archivo, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { site } from "@/config/site";
@@ -8,12 +8,11 @@ import { pageMetadata } from "@/lib/seo";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-jetbrains", display: "swap" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -33,8 +32,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark",
+  themeColor: "#f3f2ef",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -42,7 +41,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
 
   return (
-    <html lang={lang === "fr" ? "fr-CA" : "en-CA"} className={montserrat.variable}>
+    <html lang={lang === "fr" ? "fr-CA" : "en-CA"} className={`${archivo.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Active les animations au défilement seulement si JavaScript tourne. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <CartProvider>
           <Header locale={lang} />
@@ -50,6 +53,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             {children}
           </main>
           <Footer locale={lang} />
+          <RevealObserver />
         </CartProvider>
       </body>
     </html>

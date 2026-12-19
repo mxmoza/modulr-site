@@ -58,7 +58,7 @@ public/models/…         Modèles 3D (.glb)
 scripts/                Générateurs des images temporaires et du modèle 3D de démo
 ```
 
-Pages : accueil, boutique, page produit, sur mesure, à propos, FAQ, contact, panier, livraison et retours, confidentialité, conditions de vente. Chacune existe en `/fr/…` et `/en/…`.
+Pages : accueil (une seule longue page qui défile : hero, sélecteur de véhicule, pourquoi MODULR, pièces en vedette, « du modèle à la pièce », sur mesure, catégories, contact), page produit, sur mesure, à propos, FAQ, contact, panier, livraison et retours, confidentialité, conditions de vente. Chacune existe en `/fr/…` et `/en/…`.
 
 ---
 
@@ -69,7 +69,7 @@ Tout se passe dans **`data/products.ts`**. Pour ajouter un produit, copie une en
 | Champ | Rôle |
 |---|---|
 | `id` | Référence interne unique, ex. `MDL-PL-02` |
-| `slug` | Adresse de la page : `/fr/boutique/<slug>` |
+| `slug` | Adresse de la page : `/fr/pieces/<slug>` |
 | `nom`, `descriptionCourte`, `descriptionLongue` | Textes `{ fr, en }` |
 | `categorie` | `"plaques"`, `"grilles"` ou `"sur-mesure"` |
 | `prix` | Prix de base en CAD avant taxes. `null` = sur soumission (pas d'ajout au panier) |
@@ -77,15 +77,14 @@ Tout se passe dans **`data/products.ts`**. Pour ajouter un produit, copie une en
 | `caracteristiques` | Liste de puces `{ fr, en }` |
 | `materiaux` | `["asa", "petg-cf", "pa-cf"]` (fiches dans `data/materials.ts`) |
 | `variantes` | Groupes d'options. Chaque option peut avoir un `prixDelta` (montant ajouté) et une `pastille` (couleur CSS pour les sélecteurs de couleur) |
-| `vehiculesCompatibles` | `"universel"`, ou une liste `{ marque, modele, annees: [début, fin] }`. Elle alimente les filtres de la boutique |
+| `vehiculesCompatibles` | `"universel"`, ou une liste `{ marque, modele, annees: [début, fin] }`. Elle alimente le sélecteur Année → Marque → Modèle de l'accueil. Les noms doivent être écrits exactement comme dans `data/vehicles.ts` |
 | `images` | Chemins dans `/public`. La première sert de vignette |
 | `modele3d` | Optionnel, ex. `/models/mon-produit.glb` |
-| `delaiFabrication` | Texte `{ fr, en }` |
 | `statut` | `"disponible"`, `"sur-commande"` ou `"bientôt"` (un produit « bientôt » ne s'ajoute pas au panier) |
 | `cotes` | Optionnel : petit tableau de cotes sur la fiche |
 | `vedette` | `true` pour l'afficher sur la page d'accueil |
 
-Tout se met à jour automatiquement : la boutique, les filtres par véhicule, la page produit, le panier, le sitemap, les données structurées Google et le prix recalculé côté serveur.
+Tout se met à jour automatiquement : le sélecteur de véhicule, la page produit, le panier, le sitemap, les données structurées Google et le prix recalculé côté serveur.
 
 **Les prix sont toujours recalculés sur le serveur** à partir de ce fichier. Un client ne peut pas modifier le prix dans son navigateur.
 
@@ -196,7 +195,9 @@ Les textes légaux sont une base de départ rédigée pour le Québec (Loi sur l
 
 ## 10. Design
 
-- **Couleurs** (en haut de `app/globals.css`) : noir carbone `#0a0a0a`, gris acier `#2e2e33`, blanc titane `#e5e7eb`, accent violet `#8b5cf6`. Les boutons utilisent un violet plus foncé (`#7c3aed`) pour que le texte blanc reste lisible.
-- **Typo** : Montserrat. Titres en capitales grasses, texte courant en poids normal.
-- **Signature** : grille de papier millimétré façon CAO, cotes techniques, et sur l'accueil un plan du support de plaque qui se trace puis se détache (une seule animation, désactivée si « réduire les animations » est actif dans le système).
-- Pensé mobile d'abord. Lighthouse mobile en local : 95 à 99 en performance, 100 en accessibilité, bonnes pratiques et SEO.
+- **Direction** : atelier clair et éditorial. Fond papier `#f3f2ef`, encre `#0f1012`, filets fins `#d6d5d0`, sections « nuit » en noir carbone, un seul accent : le violet de la marque `#8b5cf6` (`#7c3aed` pour le texte et les boutons violets). Tout est en haut de `app/globals.css`.
+- **Typo** : Archivo élargi pour les titres, Instrument Sans pour le texte, JetBrains Mono pour les petites étiquettes techniques.
+- **Logo** : `components/Logo.tsx`, un « M » italique en quatre traits (jambes violettes, V acier). Version claire et foncée.
+- **Animations au défilement** : ajoute `data-reveal` à n'importe quel élément pour qu'il apparaisse en montant (`data-reveal="clip"` pour une image qui s'ouvre, `"left"` pour glisser de la gauche). Les titres en lignes passent par `<Lines>`. La section « Du modèle à la pièce » garde ses étapes collées à l'écran pendant que les visuels défilent. Tout est désactivé si « réduire les animations » est actif dans le système.
+- **Véhicules** : `data/vehicles.ts` contient la liste du sélecteur (marques, modèles, plages d'années). Ajoute une ligne pour ajouter un véhicule. Le véhicule choisi est gardé sur l'appareil et pré-remplit le formulaire sur mesure.
+- Pensé mobile d'abord. Lighthouse mobile en local (accueil) : 93 en performance, 100 en accessibilité, bonnes pratiques et SEO.

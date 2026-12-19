@@ -25,19 +25,19 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   return (
     <>
       <PageHeader title={d.contact.title} intro={d.contact.intro} />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 sm:py-16 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 py-12 sm:py-16 lg:grid-cols-12 lg:px-14">
         <div className="lg:col-span-7">
           <ContactForm locale={lang} />
         </div>
         <aside className="lg:col-span-4 lg:col-start-9">
-          <h2 className="mb-4 text-xl font-extrabold uppercase tracking-tight">{d.contact.elsewhere}</h2>
-          <dl className="divide-y divide-steel border-y border-steel">
+          <h2 className="mb-4 text-xl display-tight">{d.contact.elsewhere}</h2>
+          <dl className="divide-y divide-line border-y border-line">
             {channels.map((c) => (
               <div key={c.label} className="flex items-center justify-between gap-4 py-4">
-                <dt className="text-sm text-ash">{c.label}</dt>
+                <dt className="text-sm text-muted">{c.label}</dt>
                 <dd className="font-semibold">
                   {c.url ? (
-                    <a href={c.url} className="hover:text-violet">
+                    <a href={c.url} className="hover:text-accent-ink">
                       {c.value}
                     </a>
                   ) : (
@@ -47,14 +47,14 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               </div>
             ))}
             <div className="flex items-center justify-between gap-4 py-4">
-              <dt className="text-sm text-ash">{d.contact.based}</dt>
+              <dt className="text-sm text-muted">{d.contact.based}</dt>
               <dd className="font-semibold">
                 {site.city}, {site.province}
               </dd>
             </div>
           </dl>
-          <p className="mt-6 text-sm text-ash">
-            <Link href={href(lang, "faq")} className="font-semibold text-violet underline-offset-4 hover:underline">
+          <p className="mt-6 text-sm text-muted">
+            <Link href={href(lang, "faq")} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
               {d.nav.faq}
             </Link>
           </p>

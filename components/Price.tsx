@@ -7,7 +7,7 @@ export function Price({ product, locale, className = "" }: { product: Product; l
   if (product.prix === null) return <span className={className}>{d.common.onQuote}</span>;
   return (
     <span className={`tabular whitespace-nowrap ${className}`}>
-      {product.prixAPartirDe && <span className="mr-1.5 text-[0.7em] font-medium text-ash">{d.common.from}</span>}
+      {product.prixAPartirDe && <span className="mr-1.5 text-[0.7em] font-medium text-muted">{d.common.from}</span>}
       {formatPrice(product.prix, locale)}
     </span>
   );

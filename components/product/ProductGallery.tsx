@@ -31,7 +31,7 @@ export function ProductGallery({
   return (
     <div className="space-y-3">
       {model3d && (
-        <div role="tablist" aria-label={name} className="inline-flex border border-steel p-1">
+        <div role="tablist" aria-label={name} className="inline-flex border border-line p-1">
           {(["photos", "3d"] as const).map((m) => (
             <button
               key={m}
@@ -39,7 +39,7 @@ export function ProductGallery({
               type="button"
               aria-selected={mode === m}
               onClick={() => setMode(m)}
-              className="px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-ash aria-selected:bg-violet-deep aria-selected:text-white"
+              className="px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-muted aria-selected:bg-accent-strong aria-selected:text-white"
             >
               {m === "3d" ? d.product.view3d : d.product.viewPhotos}
             </button>
@@ -47,11 +47,11 @@ export function ProductGallery({
         </div>
       )}
 
-      <div className="crop-marks border border-steel bg-carbon">
+      <div className=" border border-line bg-paper">
         {mode === "3d" && model3d ? (
           <div>
             <ModelViewer src={model3d} alt={`${name}, ${d.product.view3d}`} />
-            <p className="border-t border-steel px-4 py-2.5 text-xs text-ash">{d.product.viewer3dHint}</p>
+            <p className="border-t border-line px-4 py-2.5 text-xs text-muted">{d.product.viewer3dHint}</p>
           </div>
         ) : (
           <div className="relative">
@@ -75,7 +75,7 @@ export function ProductGallery({
                 <button
                   type="button"
                   onClick={() => go(index - 1)}
-                  className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-steel bg-carbon/80 text-titanium hover:border-violet sm:flex"
+                  className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-line bg-paper text-ink hover:border-accent sm:flex"
                   aria-label={d.product.previous}
                 >
                   <Chevron dir="left" />
@@ -83,7 +83,7 @@ export function ProductGallery({
                 <button
                   type="button"
                   onClick={() => go(index + 1)}
-                  className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-steel bg-carbon/80 text-titanium hover:border-violet sm:flex"
+                  className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-line bg-paper text-ink hover:border-accent sm:flex"
                   aria-label={d.product.next}
                 >
                   <Chevron dir="right" />
@@ -103,7 +103,7 @@ export function ProductGallery({
               onClick={() => go(i)}
               aria-label={d.product.showImage(i + 1)}
               aria-current={i === index}
-              className="border border-steel bg-carbon opacity-60 transition-opacity hover:opacity-100 aria-[current=true]:border-violet aria-[current=true]:opacity-100"
+              className="border border-line bg-paper opacity-60 transition-opacity hover:opacity-100 aria-[current=true]:border-accent aria-[current=true]:opacity-100"
             >
               <ProductVisual src={src} alt="" sizes="120px" />
             </button>

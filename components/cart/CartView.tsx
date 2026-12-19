@@ -76,20 +76,20 @@ export function CartView({ locale }: { locale: Locale }) {
   if (state.status === "done") {
     return (
       <SuccessPanel title={d.cart.successTitle} text={d.cart.successText(state.id)}>
-        <Link href={href(locale, "boutique")} className="btn btn-ghost mt-6">
+        <Link href={`${href(locale)}#vehicule`} className="btn btn-ghost mt-6">
           {d.cart.emptyCta}
         </Link>
       </SuccessPanel>
     );
   }
 
-  if (!ready) return <div className="h-40 animate-pulse border border-steel bg-graphite" aria-hidden="true" />;
+  if (!ready) return <div className="h-40 animate-pulse border border-line bg-card" aria-hidden="true" />;
 
   if (!items.length) {
     return (
-      <div className="border border-dashed border-steel-light p-10 text-center">
-        <p className="text-lg text-ash">{d.cart.empty}</p>
-        <Link href={href(locale, "boutique")} className="btn btn-primary mt-6">
+      <div className="border border-dashed border-line-strong p-10 text-center">
+        <p className="text-lg text-muted">{d.cart.empty}</p>
+        <Link href={`${href(locale)}#vehicule`} className="btn btn-primary mt-6">
           {d.cart.emptyCta}
         </Link>
       </div>
@@ -101,32 +101,32 @@ export function CartView({ locale }: { locale: Locale }) {
   return (
     <div className="grid gap-12 lg:grid-cols-12">
       <section className="lg:col-span-7" aria-label={d.cart.title}>
-        <ul className="divide-y divide-steel border-y border-steel">
+        <ul className="divide-y divide-line border-y border-line">
           {items.map((item) => {
             const product = getProductById(item.productId)!;
             const unit = unitPrice(product, item.selections) ?? 0;
             return (
               <li key={item.key} className="flex gap-4 py-5">
-                <Link href={href(locale, `boutique/${product.slug}`)} className="w-24 shrink-0 border border-steel bg-carbon sm:w-32" tabIndex={-1} aria-hidden="true">
+                <Link href={href(locale, `pieces/${product.slug}`)} className="w-24 shrink-0 overflow-hidden rounded-md bg-night sm:w-32" tabIndex={-1} aria-hidden="true">
                   <ProductVisual src={product.images[0]} alt="" sizes="128px" />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <h2 className="font-bold leading-snug">
-                        <Link href={href(locale, `boutique/${product.slug}`)} className="hover:text-violet">
+                        <Link href={href(locale, `pieces/${product.slug}`)} className="hover:text-accent-ink">
                           {t(product.nom, locale)}
                         </Link>
                       </h2>
-                      <p className="mt-1 text-sm text-ash">{describeSelections(product, item.selections, locale)}</p>
+                      <p className="mt-1 text-sm text-muted">{describeSelections(product, item.selections, locale)}</p>
                     </div>
                     <p className="tabular shrink-0 font-bold">{formatPrice(unit * item.qty, locale)}</p>
                   </div>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center border border-steel">
+                    <div className="flex items-center border border-line">
                       <button
                         type="button"
-                        className="h-10 w-10 text-lg text-ash hover:text-titanium disabled:opacity-40"
+                        className="h-10 w-10 text-lg text-muted hover:text-ink disabled:opacity-40"
                         onClick={() => setQty(item.key, item.qty - 1)}
                         disabled={item.qty <= 1}
                         aria-label={d.cart.decrease}
@@ -138,7 +138,7 @@ export function CartView({ locale }: { locale: Locale }) {
                       </span>
                       <button
                         type="button"
-                        className="h-10 w-10 text-lg text-ash hover:text-titanium disabled:opacity-40"
+                        className="h-10 w-10 text-lg text-muted hover:text-ink disabled:opacity-40"
                         onClick={() => setQty(item.key, item.qty + 1)}
                         disabled={item.qty >= 20}
                         aria-label={d.cart.increase}
@@ -146,7 +146,7 @@ export function CartView({ locale }: { locale: Locale }) {
                         +
                       </button>
                     </div>
-                    <button type="button" onClick={() => remove(item.key)} className="py-2 text-sm text-ash underline-offset-4 hover:text-titanium hover:underline">
+                    <button type="button" onClick={() => remove(item.key)} className="py-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
                       {d.cart.remove}
                     </button>
                   </div>
@@ -159,11 +159,11 @@ export function CartView({ locale }: { locale: Locale }) {
           <p className="text-lg font-semibold">{d.cart.subtotal}</p>
           <p className="tabular text-2xl font-bold">{formatPrice(subtotal, locale)}</p>
         </div>
-        <p className="mt-2 text-sm text-ash">{d.cart.taxesNote}</p>
+        <p className="mt-2 text-sm text-muted">{d.cart.taxesNote}</p>
       </section>
 
       <section className="lg:col-span-5" aria-labelledby="coordonnees">
-        <div className="border border-steel bg-graphite p-6 sm:p-8">
+        <div className="border border-line bg-card p-6 sm:p-8">
           {checkoutMode === "stripe" ? (
             <div className="space-y-4">
               <button type="button" onClick={payWithStripe} disabled={sending} className="btn btn-primary w-full">
@@ -173,7 +173,7 @@ export function CartView({ locale }: { locale: Locale }) {
             </div>
           ) : (
             <form onSubmit={submit} className="relative space-y-5">
-              <h2 id="coordonnees" className="text-xl font-extrabold uppercase tracking-tight">
+              <h2 id="coordonnees" className="text-xl display-tight">
                 {d.cart.checkoutTitle}
               </h2>
               <Honeypot />
@@ -194,7 +194,7 @@ export function CartView({ locale }: { locale: Locale }) {
                   {(["shipping", "pickup"] as const).map((m) => (
                     <label
                       key={m}
-                      className={`flex min-h-12 cursor-pointer items-center justify-center rounded-[3px] border px-3 text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-violet ${delivery === m ? "border-violet bg-violet/10" : "border-steel text-ash"}`}
+                      className={`flex min-h-12 cursor-pointer items-center justify-center rounded-[3px] border px-3 text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${delivery === m ? "border-accent bg-accent/10" : "border-line text-muted"}`}
                     >
                       <input type="radio" name="delivery" value={m} checked={delivery === m} onChange={() => setDelivery(m)} className="sr-only" />
                       {m === "shipping" ? d.cart.shipping : d.cart.pickup}

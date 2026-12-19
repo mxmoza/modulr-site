@@ -13,17 +13,20 @@ export function Header({ locale }: { locale: Locale }) {
   const { count, ready } = useCart();
   const [open, setOpen] = useState(false);
 
+  // Les ancres (#…) mènent aux sections de la page d'accueil.
   const nav = [
-    { path: "boutique", label: d.nav.shop },
+    { path: "#vehicule", label: d.nav.parts },
+    { path: "#processus", label: d.nav.process },
     { path: "sur-mesure", label: d.nav.custom },
     { path: "a-propos", label: d.nav.about },
     { path: "faq", label: d.nav.faq },
-    { path: "contact", label: d.nav.contact },
+    { path: "#contact", label: d.nav.contact },
   ];
+  const link = (path: string) => (path.startsWith("#") ? `${href(locale)}${path}` : href(locale, path));
 
   const target = otherLocale(locale);
   const switchHref = pathname.replace(/^\/(fr|en)(?=\/|$)/, `/${target}`);
-  const isActive = (path: string) => pathname.startsWith(href(locale, path));
+  const isActive = (path: string) => !path.startsWith("#") && pathname.startsWith(href(locale, path));
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -36,14 +39,14 @@ export function Header({ locale }: { locale: Locale }) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-steel/70 bg-carbon/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-violet-deep focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-accent-strong focus:text-white focus:px-4 focus:py-2"
       >
         {d.nav.skip}
       </a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-14">
         <Link href={href(locale)} aria-label="MODULR" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
@@ -53,9 +56,9 @@ export function Header({ locale }: { locale: Locale }) {
             {nav.map((item) => (
               <li key={item.path}>
                 <Link
-                  href={href(locale, item.path)}
+                  href={link(item.path)}
                   aria-current={isActive(item.path) ? "page" : undefined}
-                  className="relative py-2 text-sm font-semibold text-ash transition-colors hover:text-titanium aria-[current=page]:text-titanium aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-[1px] aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-violet"
+                  className="relative py-2 text-[0.95rem] font-medium text-ink/75 transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-[1px] aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-accent"
                 >
                   {item.label}
                 </Link>
@@ -69,19 +72,19 @@ export function Header({ locale }: { locale: Locale }) {
             href={switchHref}
             hrefLang={target}
             lang={target}
-            className="flex h-11 items-center px-2.5 text-xs font-bold tracking-[0.2em] text-ash hover:text-titanium"
+            className="flex h-11 items-center px-2.5 text-xs font-bold tracking-[0.2em] text-muted hover:text-ink"
           >
             <span className="sr-only">{d.nav.switchTo}</span>
             <span aria-hidden="true">{target.toUpperCase()}</span>
           </Link>
           <Link
             href={href(locale, "panier")}
-            className="relative flex h-11 items-center gap-2 px-2.5 text-titanium hover:text-white"
+            className="relative flex h-11 items-center gap-2 px-2.5 text-ink hover:text-accent-ink"
             aria-label={`${d.nav.cart}${ready && count ? ` (${count})` : ""}`}
           >
             <CartIcon />
             {ready && count > 0 && (
-              <span className="tabular absolute right-0 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-violet-deep px-1 text-[0.68rem] font-bold text-white">
+              <span className="tabular absolute right-0 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent-strong px-1 text-[0.68rem] font-bold text-white">
                 {count}
               </span>
             )}
@@ -96,33 +99,35 @@ export function Header({ locale }: { locale: Locale }) {
             <span className="sr-only">{open ? d.nav.close : d.nav.menu}</span>
             <span aria-hidden="true" className="relative block h-3 w-6">
               <span
-                className={`absolute left-0 h-0.5 w-6 bg-titanium transition-transform duration-200 ${open ? "top-1.5 rotate-45" : "top-0"}`}
+                className={`absolute left-0 h-0.5 w-6 bg-ink transition-transform duration-200 ${open ? "top-1.5 rotate-45" : "top-0"}`}
               />
               <span
-                className={`absolute left-0 h-0.5 bg-violet transition-all duration-200 ${open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4"}`}
+                className={`absolute left-0 h-0.5 bg-accent transition-all duration-200 ${open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4"}`}
               />
             </span>
           </button>
         </div>
       </div>
+      {/* Barre de progression du défilement */}
+      <div className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-accent" aria-hidden="true" />
 
       <div
         id="menu-mobile"
         hidden={!open}
-        className="bg-blueprint fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-steel lg:hidden"
+        className="fixed inset-x-0 top-16 bottom-0 z-40 bg-paper overflow-y-auto border-t border-line lg:hidden"
       >
         <nav aria-label="Mobile" className="px-5 py-6">
           <ul>
             {nav.map((item) => (
-              <li key={item.path} className="border-b border-steel/80">
+              <li key={item.path} className="border-b border-line">
                 <Link
-                  href={href(locale, item.path)}
+                  href={link(item.path)}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.path) ? "page" : undefined}
-                  className="flex items-center justify-between py-5 text-2xl font-extrabold uppercase tracking-tight aria-[current=page]:text-violet"
+                  className="display flex items-center justify-between py-5 text-3xl aria-[current=page]:text-accent-ink"
                 >
                   {item.label}
-                  <span aria-hidden="true" className="slashes opacity-60" />
+                  <span aria-hidden="true" className="text-accent">→</span>
                 </Link>
               </li>
             ))}

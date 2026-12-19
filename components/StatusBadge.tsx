@@ -5,10 +5,10 @@ export function StatusBadge({ statut, locale }: { statut: Statut; locale: Locale
   const d = getDictionary(locale);
   const tone =
     statut === "disponible"
-      ? "border-emerald-400/40 text-emerald-300"
+      ? "border-emerald-600/40 text-emerald-700"
       : statut === "sur-commande"
-        ? "border-violet/50 text-violet-300"
-        : "border-steel-light text-ash";
+        ? "border-accent/50 text-accent-ink"
+        : "border-line-strong text-muted";
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.72rem] font-semibold ${tone}`}>
       <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />

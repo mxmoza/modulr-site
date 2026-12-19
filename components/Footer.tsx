@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
+import { Logo, LogoMark } from "./Logo";
 import { site } from "@/config/site";
 import { getDictionary, href, type Locale } from "@/lib/i18n";
 
@@ -12,59 +12,60 @@ async function buildYear() {
 export async function Footer({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   const year = await buildYear();
+  const home = href(locale);
   const cols = [
     {
       title: d.footer.shop,
       links: [
-        { path: "boutique", label: d.nav.shop },
-        { path: "sur-mesure", label: d.nav.custom },
-        { path: "panier", label: d.nav.cart },
+        { to: `${home}#vehicule`, label: d.nav.parts },
+        { to: href(locale, "sur-mesure"), label: d.nav.custom },
+        { to: href(locale, "panier"), label: d.nav.cart },
       ],
     },
     {
       title: d.footer.company,
       links: [
-        { path: "a-propos", label: d.nav.about },
-        { path: "faq", label: d.nav.faq },
-        { path: "contact", label: d.nav.contact },
+        { to: href(locale, "a-propos"), label: d.nav.about },
+        { to: href(locale, "faq"), label: d.nav.faq },
+        { to: href(locale, "contact"), label: d.nav.contact },
       ],
     },
     {
       title: d.footer.legal,
       links: [
-        { path: "livraison-retours", label: d.footer.shipping },
-        { path: "confidentialite", label: d.footer.privacy },
-        { path: "conditions", label: d.footer.terms },
+        { to: href(locale, "livraison-retours"), label: d.footer.shipping },
+        { to: href(locale, "confidentialite"), label: d.footer.privacy },
+        { to: href(locale, "conditions"), label: d.footer.terms },
       ],
     },
   ];
 
   return (
-    <footer className="border-t border-steel bg-graphite">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[1.3fr_2fr] lg:px-8">
+    <footer className="bg-night text-snow">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 pb-10 pt-16 sm:px-8 lg:grid-cols-[1.3fr_2fr] lg:px-14 lg:pt-24">
         <div className="space-y-5">
-          <Logo />
-          <p className="max-w-xs text-sm leading-relaxed text-ash">{d.footer.madeIn}</p>
+          <Logo tone="dark" />
+          <p className="max-w-xs text-sm leading-relaxed text-fog">{d.footer.madeIn}</p>
           <ul className="space-y-1.5 text-sm">
             <li>
-              <a href={site.email.includes("@") ? `mailto:${site.email}` : undefined} className="text-titanium hover:text-violet">
+              <a href={site.email.includes("@") ? `mailto:${site.email}` : undefined} className="hover:text-accent">
                 {site.email}
               </a>
             </li>
-            <li className="text-ash">
+            <li className="text-fog">
               Instagram{" "}
               {site.instagram.url ? (
-                <a href={site.instagram.url} className="text-titanium hover:text-violet">{site.instagram.handle}</a>
+                <a href={site.instagram.url} className="text-snow hover:text-accent">{site.instagram.handle}</a>
               ) : (
-                <span className="text-titanium">{site.instagram.handle}</span>
+                <span className="text-snow">{site.instagram.handle}</span>
               )}
             </li>
-            <li className="text-ash">
+            <li className="text-fog">
               TikTok{" "}
               {site.tiktok.url ? (
-                <a href={site.tiktok.url} className="text-titanium hover:text-violet">{site.tiktok.handle}</a>
+                <a href={site.tiktok.url} className="text-snow hover:text-accent">{site.tiktok.handle}</a>
               ) : (
-                <span className="text-titanium">{site.tiktok.handle}</span>
+                <span className="text-snow">{site.tiktok.handle}</span>
               )}
             </li>
           </ul>
@@ -72,11 +73,11 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           {cols.map((col) => (
             <div key={col.title}>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-ash">{col.title}</h2>
+              <h2 className="mono mb-4 text-xs font-semibold text-fog">{col.title}</h2>
               <ul className="space-y-1">
                 {col.links.map((l) => (
-                  <li key={l.path}>
-                    <Link href={href(locale, l.path)} className="inline-block py-1.5 text-sm text-titanium hover:text-violet">
+                  <li key={l.to}>
+                    <Link href={l.to} className="inline-block py-1.5 text-sm hover:text-accent">
                       {l.label}
                     </Link>
                   </li>
@@ -86,8 +87,15 @@ export async function Footer({ locale }: { locale: Locale }) {
           ))}
         </div>
       </div>
-      <div className="border-t border-steel/70">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-ash sm:flex-row sm:justify-between lg:px-8">
+
+      {/* Mot-symbole géant */}
+      <div className="mx-auto flex max-w-[1440px] items-end gap-[2vw] overflow-hidden px-5 sm:px-8 lg:px-14" aria-hidden="true">
+        <LogoMark tone="dark" className="h-[7.5vw] w-auto shrink-0 lg:h-[6.6rem]" />
+        <span className="display text-[15vw] leading-[0.8] text-snow/95 lg:text-[12.5rem]">{site.name}</span>
+      </div>
+
+      <div className="border-t border-night-line">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 sm:px-8 py-6 text-xs text-fog sm:flex-row sm:justify-between sm:px-8 lg:px-14">
           <p>
             © {year} {site.name}. {d.footer.rights}
           </p>

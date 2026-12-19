@@ -21,7 +21,7 @@ export function ProductConfigurator({ productId, locale }: { productId: string; 
   if (price === null) {
     return (
       <div className="space-y-4">
-        <p className="text-ash">{product.prix === null ? d.common.onQuote : d.product.notForSale}</p>
+        <p className="text-muted">{product.prix === null ? d.common.onQuote : d.product.notForSale}</p>
         <Link href={href(locale, "sur-mesure")} className="btn btn-primary w-full">
           {d.product.customCta}
         </Link>
@@ -44,7 +44,7 @@ export function ProductConfigurator({ productId, locale }: { productId: string; 
           <fieldset key={v.id}>
             <legend className="label mb-3 flex w-full justify-between">
               <span>{v.label[locale]}</span>
-              <span className="font-medium text-ash">{v.options.find((o) => o.id === sel[v.id])?.label[locale]}</span>
+              <span className="font-medium text-muted">{v.options.find((o) => o.id === sel[v.id])?.label[locale]}</span>
             </legend>
             <div className={hasSwatch ? "flex flex-wrap gap-2.5" : "grid gap-2 sm:grid-cols-2"}>
               {v.options.map((o) => {
@@ -55,7 +55,7 @@ export function ProductConfigurator({ productId, locale }: { productId: string; 
                     className={
                       hasSwatch
                         ? "relative cursor-pointer"
-                        : `flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-[3px] border px-4 py-2.5 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-violet ${checked ? "border-violet bg-violet/10 text-titanium" : "border-steel text-ash hover:border-steel-light"}`
+                        : `flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-[3px] border px-4 py-2.5 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${checked ? "border-accent bg-accent/10 text-ink" : "border-line text-muted hover:border-line-strong"}`
                     }
                     title={hasSwatch ? o.label[locale] : undefined}
                   >
@@ -73,7 +73,7 @@ export function ProductConfigurator({ productId, locale }: { productId: string; 
                     {hasSwatch ? (
                       <>
                         <span
-                          className={`block h-11 w-11 rounded-full border-2 ring-offset-2 ring-offset-carbon transition peer-focus-visible:ring-2 peer-focus-visible:ring-violet ${checked ? "border-violet" : "border-steel-light"}`}
+                          className={`block h-11 w-11 rounded-full border-2 ring-offset-2 ring-offset-paper transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent ${checked ? "border-accent" : "border-line-strong"}`}
                           style={{ background: o.pastille }}
                           aria-hidden="true"
                         />
@@ -86,7 +86,7 @@ export function ProductConfigurator({ productId, locale }: { productId: string; 
                       <>
                         <span className="font-semibold">{o.label[locale]}</span>
                         {o.prixDelta ? (
-                          <span className="tabular shrink-0 text-xs text-ash">+{formatPrice(o.prixDelta, locale)}</span>
+                          <span className="tabular shrink-0 text-xs text-muted">+{formatPrice(o.prixDelta, locale)}</span>
                         ) : null}
                       </>
                     )}
@@ -98,7 +98,7 @@ export function ProductConfigurator({ productId, locale }: { productId: string; 
         );
       })}
 
-      <div className="flex items-end gap-4 border-t border-steel pt-6">
+      <div className="flex items-end gap-4 border-t border-line pt-6">
         <label className="block">
           <span className="label">{d.product.quantity}</span>
           <input
@@ -121,14 +121,14 @@ export function ProductConfigurator({ productId, locale }: { productId: string; 
       <p role="status" className="min-h-6 text-sm">
         {added && (
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-emerald-300">✓ {d.product.added}</span>
-            <Link href={href(locale, "panier")} className="font-semibold text-violet underline underline-offset-4">
+            <span className="text-emerald-700">✓ {d.product.added}</span>
+            <Link href={href(locale, "panier")} className="font-semibold text-accent-ink underline underline-offset-4">
               {d.product.viewCart}
             </Link>
           </span>
         )}
       </p>
-      <p className="text-xs leading-relaxed text-ash">{d.product.orderNote}</p>
+      <p className="text-xs leading-relaxed text-muted">{d.product.orderNote}</p>
     </form>
   );
 }

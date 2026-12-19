@@ -37,7 +37,7 @@ export function ModelViewer({ src, alt, poster }: { src: string; alt: string; po
         />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="h-8 w-8 animate-spin rounded-full border-2 border-steel border-t-violet" aria-hidden="true" />
+          <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" aria-hidden="true" />
         </div>
       )}
     </div>

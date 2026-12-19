@@ -4,7 +4,7 @@ import { getDictionary, locales, type Locale } from "./i18n";
 
 type PageSeo = {
   locale: Locale;
-  /** Chemin sans préfixe de langue, ex. "boutique/support-plaque-aimante". */
+  /** Chemin sans préfixe de langue, ex. "pieces/support-plaque-aimante". */
   path?: string;
   title?: string;
   description?: string;

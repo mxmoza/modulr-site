@@ -15,7 +15,7 @@ export function LegalPage({ doc, locale }: { doc: Doc; locale: Locale }) {
       <div className="prose-legal mx-auto max-w-3xl space-y-10 px-5 py-12 sm:py-16 lg:px-8">
         {doc.sections.map((s) => (
           <section key={s.h}>
-            <h2 className="mb-3 text-xl font-extrabold uppercase tracking-tight text-titanium">{s.h}</h2>
+            <h2 className="mb-3 text-xl display-tight text-ink">{s.h}</h2>
             <p>{s.p}</p>
           </section>
         ))}

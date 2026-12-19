@@ -17,13 +17,13 @@ export function generateStaticParams() {
   return locales.flatMap((lang) => products.map((p) => ({ lang, slug: p.slug })));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/boutique/[slug]">) {
+export async function generateMetadata({ params }: PageProps<"/[lang]/pieces/[slug]">) {
   const { lang, slug } = await params;
   const product = getProduct(slug);
   if (!hasLocale(lang) || !product) return {};
   return pageMetadata({
     locale: lang,
-    path: `boutique/${slug}`,
+    path: `pieces/${slug}`,
     title: t(product.nom, lang),
     description: t(product.descriptionCourte, lang),
   });
@@ -52,7 +52,7 @@ function jsonLd(product: Product, locale: Locale) {
     ...(product.prix !== null && {
       offers: {
         "@type": "Offer",
-        url: new URL(`/${locale}/boutique/${product.slug}`, site.url).toString(),
+        url: new URL(`/${locale}/pieces/${product.slug}`, site.url).toString(),
         priceCurrency: "CAD",
         price: product.prix.toFixed(2),
         availability,
@@ -63,7 +63,7 @@ function jsonLd(product: Product, locale: Locale) {
   };
 }
 
-export default function ProductPage({ params }: PageProps<"/[lang]/boutique/[slug]">) {
+export default function ProductPage({ params }: PageProps<"/[lang]/pieces/[slug]">) {
   return (
     <Suspense fallback={<ProductSkeleton />}>
       <ProductContent params={params} />
@@ -73,19 +73,19 @@ export default function ProductPage({ params }: PageProps<"/[lang]/boutique/[slu
 
 function ProductSkeleton() {
   return (
-    <div className="mx-auto grid max-w-7xl animate-pulse gap-10 px-5 py-14 lg:grid-cols-12 lg:px-8" aria-hidden="true">
-      <div className="aspect-[4/3] border border-steel bg-graphite lg:col-span-7" />
+    <div className="mx-auto grid max-w-[1440px] animate-pulse gap-10 px-5 sm:px-8 py-14 lg:grid-cols-12 lg:px-14" aria-hidden="true">
+      <div className="aspect-[4/3] rounded-lg border border-line bg-card lg:col-span-7" />
       <div className="space-y-4 lg:col-span-5">
-        <div className="h-6 w-28 bg-graphite" />
-        <div className="h-10 w-full bg-graphite" />
-        <div className="h-10 w-2/3 bg-graphite" />
-        <div className="h-40 w-full bg-graphite" />
+        <div className="h-6 w-28 bg-card" />
+        <div className="h-10 w-full bg-card" />
+        <div className="h-10 w-2/3 bg-card" />
+        <div className="h-40 w-full bg-card" />
       </div>
     </div>
   );
 }
 
-async function ProductContent({ params }: { params: PageProps<"/[lang]/boutique/[slug]">["params"] }) {
+async function ProductContent({ params }: { params: PageProps<"/[lang]/pieces/[slug]">["params"] }) {
   const { lang, slug } = await params;
   const product = getProduct(slug);
   if (!hasLocale(lang) || !product) notFound();
@@ -99,17 +99,17 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/boutique/
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(product, lang)).replace(/</g, "\\u003c") }}
       />
 
-      <div className="mx-auto max-w-7xl px-5 pt-6 lg:px-8">
-        <nav aria-label={lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"} className="text-sm text-ash">
-          <Link href={href(lang, "boutique")} className="hover:text-titanium">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 pt-6 lg:px-14">
+        <nav aria-label={lang === "fr" ? "Fil d'Ariane" : "Breadcrumb"} className="text-sm text-muted">
+          <Link href={`${href(lang)}#vehicule`} className="hover:text-ink">
             {d.product.breadcrumb}
           </Link>
-          <span className="mx-2 text-steel-light" aria-hidden="true">/</span>
-          <span aria-current="page" className="text-titanium">{name}</span>
+          <span className="mx-2 text-line-strong" aria-hidden="true">/</span>
+          <span aria-current="page" className="text-ink">{name}</span>
         </nav>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-8 lg:grid-cols-12 lg:gap-14 lg:px-8 lg:py-12">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 py-8 lg:grid-cols-12 lg:gap-14 lg:px-14 lg:py-12">
         <div className="lg:col-span-7">
           <div className="lg:sticky lg:top-24">
             <ProductGallery
@@ -124,41 +124,36 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/boutique/
         <div className="lg:col-span-5">
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <StatusBadge statut={product.statut} locale={lang} />
-            <span className="tabular text-xs text-ash">
+            <span className="tabular text-xs text-muted">
               {d.product.reference} {product.id}
             </span>
           </div>
-          <h1 className="display text-3xl sm:text-4xl">{name}</h1>
+          <h1 className="display-tight text-3xl sm:text-[2.6rem]">{name}</h1>
           <Price product={product} locale={lang} className="mt-4 block text-2xl font-bold" />
-          <p className="mt-5 leading-relaxed text-ash">{t(product.descriptionCourte, lang)}</p>
+          <p className="mt-5 leading-relaxed text-muted">{t(product.descriptionCourte, lang)}</p>
 
-          <dl className="mt-6 flex items-center justify-between border-y border-steel py-3.5 text-sm">
-            <dt className="text-ash">{d.common.leadTime}</dt>
-            <dd className="font-semibold">{t(product.delaiFabrication, lang)}</dd>
-          </dl>
-
-          <div className="mt-8">
+          <div className="mt-8 border-t border-line pt-8">
             <ProductConfigurator productId={product.id} locale={lang} />
           </div>
         </div>
       </div>
 
       {/* ===== DÉTAILS TECHNIQUES ===== */}
-      <div className="border-t border-steel bg-graphite">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:py-20 lg:grid-cols-12 lg:px-8">
+      <div className="border-t border-line bg-card">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 py-14 sm:py-20 lg:grid-cols-12 lg:px-14">
           <div className="space-y-12 lg:col-span-7">
             <section>
               <p className="max-w-2xl text-lg leading-relaxed">{t(product.descriptionLongue, lang)}</p>
             </section>
 
             <section aria-labelledby="caracteristiques">
-              <h2 id="caracteristiques" className="mb-5 text-xl font-extrabold uppercase tracking-tight">
+              <h2 id="caracteristiques" className="display-tight mb-5 text-2xl">
                 {d.product.features}
               </h2>
-              <ul className="divide-y divide-steel border-y border-steel">
+              <ul className="divide-y divide-line border-y border-line">
                 {product.caracteristiques.map((c) => (
                   <li key={c.fr} className="flex gap-4 py-3.5">
-                    <span className="mt-2 h-1.5 w-3 shrink-0 bg-violet" aria-hidden="true" />
+                    <span className="mt-2 h-1.5 w-3 shrink-0 bg-accent" aria-hidden="true" />
                     <span>{t(c, lang)}</span>
                   </li>
                 ))}
@@ -166,18 +161,18 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/boutique/
             </section>
 
             <section aria-labelledby="compatibilite">
-              <h2 id="compatibilite" className="mb-5 text-xl font-extrabold uppercase tracking-tight">
+              <h2 id="compatibilite" className="display-tight mb-5 text-2xl">
                 {d.product.compatibility}
               </h2>
               {product.vehiculesCompatibles === "universel" ? (
-                <p className="text-ash">{d.product.universalFit}</p>
+                <p className="text-muted">{d.product.universalFit}</p>
               ) : (
                 <>
-                  <p className="mb-4 text-ash">{d.product.compatibleWith}</p>
+                  <p className="mb-4 text-muted">{d.product.compatibleWith}</p>
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[22rem] border-collapse text-left text-sm">
                       <thead>
-                        <tr className="border-b border-steel-light text-ash">
+                        <tr className="border-b border-line-strong text-muted">
                           <th scope="col" className="py-2.5 pr-4 font-semibold">{lang === "fr" ? "Marque" : "Make"}</th>
                           <th scope="col" className="py-2.5 pr-4 font-semibold">{lang === "fr" ? "Modèle" : "Model"}</th>
                           <th scope="col" className="py-2.5 font-semibold">{lang === "fr" ? "Années" : "Years"}</th>
@@ -185,7 +180,7 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/boutique/
                       </thead>
                       <tbody>
                         {product.vehiculesCompatibles.map((v) => (
-                          <tr key={`${v.marque}${v.modele}`} className="border-b border-steel">
+                          <tr key={`${v.marque}${v.modele}`} className="border-b border-line">
                             <td className="py-3 pr-4">{v.marque}</td>
                             <td className="py-3 pr-4 font-semibold">{v.modele}</td>
                             <td className="tabular py-3">
@@ -203,14 +198,14 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/boutique/
 
           <aside className="space-y-10 lg:col-span-5">
             {product.cotes && (
-              <section aria-labelledby="cotes" className="crop-marks border border-steel bg-carbon p-6">
-                <h2 id="cotes" className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-ash">
+              <section aria-labelledby="cotes" className="rounded-lg border border-line bg-paper p-6">
+                <h2 id="cotes" className="mono mb-4 text-xs font-semibold text-muted">
                   {d.product.specs}
                 </h2>
-                <dl className="divide-y divide-steel">
+                <dl className="divide-y divide-line">
                   {product.cotes.map((c) => (
                     <div key={c.valeur} className="flex justify-between gap-4 py-2.5">
-                      <dt className="text-ash">{t(c.label, lang)}</dt>
+                      <dt className="text-muted">{t(c.label, lang)}</dt>
                       <dd className="tabular font-semibold">{c.valeur}</dd>
                     </div>
                   ))}
@@ -219,24 +214,24 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/boutique/
             )}
 
             <section aria-labelledby="materiaux">
-              <h2 id="materiaux" className="mb-5 text-xl font-extrabold uppercase tracking-tight">
+              <h2 id="materiaux" className="display-tight mb-5 text-2xl">
                 {d.product.materials}
               </h2>
               <ul className="space-y-4">
                 {product.materiaux.map((id) => {
                   const m = materials[id];
                   return (
-                    <li key={id} className="border border-steel p-5">
+                    <li key={id} className="rounded-lg border border-line bg-paper p-5">
                       <div className="flex items-baseline justify-between gap-4">
-                        <h3 className="text-lg font-extrabold">{m.nom}</h3>
-                        <span className="tabular text-xs text-ash">
+                        <h3 className="display-tight text-lg">{m.nom}</h3>
+                        <span className="tabular text-xs text-muted">
                           {d.product.tempMax} ≈ {m.tempMax} °C
                         </span>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-ash">{t(m.resume, lang)}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{t(m.resume, lang)}</p>
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {m.forces.map((f) => (
-                          <li key={f.fr} className="rounded-full border border-steel-light px-2.5 py-1 text-xs">
+                          <li key={f.fr} className="rounded-full border border-line-strong px-2.5 py-1 text-xs">
                             {t(f, lang)}
                           </li>
                         ))}

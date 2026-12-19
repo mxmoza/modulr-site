@@ -29,23 +29,23 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <PageHeader title={d.faq.title} />
       <div className="mx-auto max-w-3xl px-5 py-12 sm:py-16 lg:px-8">
-        <div className="divide-y divide-steel border-y border-steel">
+        <div className="divide-y divide-line border-y border-line">
           {d.faq.items.map((item, i) => (
             <details key={item.q} className="group" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-bold leading-snug [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <span
                   aria-hidden="true"
-                  className="relative mt-2 h-3 w-3 shrink-0 before:absolute before:top-1/2 before:h-0.5 before:w-3 before:-translate-y-1/2 before:bg-violet after:absolute after:left-1/2 after:h-3 after:w-0.5 after:-translate-x-1/2 after:bg-violet after:transition-transform group-open:after:scale-y-0"
+                  className="relative mt-2 h-3 w-3 shrink-0 before:absolute before:top-1/2 before:h-0.5 before:w-3 before:-translate-y-1/2 before:bg-accent after:absolute after:left-1/2 after:h-3 after:w-0.5 after:-translate-x-1/2 after:bg-accent after:transition-transform group-open:after:scale-y-0"
                 />
               </summary>
-              <p className="max-w-[65ch] pb-6 leading-relaxed text-ash">{item.a}</p>
+              <p className="max-w-[65ch] pb-6 leading-relaxed text-muted">{item.a}</p>
             </details>
           ))}
         </div>
-        <p className="mt-10 text-ash">
+        <p className="mt-10 text-muted">
           {d.faq.intro}{" "}
-          <Link href={href(lang, "contact")} className="font-semibold text-violet underline-offset-4 hover:underline">
+          <Link href={href(lang, "contact")} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
             {d.nav.contact}
           </Link>
         </p>

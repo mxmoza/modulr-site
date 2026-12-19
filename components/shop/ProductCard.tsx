@@ -1,39 +1,39 @@
 import Link from "next/link";
-import type { Product } from "@/data/products";
+import { productPath, type Product } from "@/data/products";
 import { getDictionary, href, t, type Locale } from "@/lib/i18n";
-import { ProductVisual } from "../ProductVisual";
-import { StatusBadge } from "../StatusBadge";
-import { Price } from "../Price";
+import { ProductVisual } from "@/components/ProductVisual";
+import { Price } from "@/components/Price";
 
-export function ProductCard({ product, locale }: { product: Product; locale: Locale }) {
+/** Carte produit : grande image, puis nom et prix sur une ligne, compatibilité dessous. */
+export function ProductCard({ product, locale, delay = 0 }: { product: Product; locale: Locale; delay?: number }) {
   const d = getDictionary(locale);
-  const link = product.categorie === "sur-mesure" ? href(locale, "sur-mesure") : href(locale, `boutique/${product.slug}`);
+  const link = href(locale, productPath(product));
+  const fit =
+    product.vehiculesCompatibles === "universel"
+      ? d.common.universal
+      : [...new Set(product.vehiculesCompatibles.map((v) => v.marque))].join(" · ");
+
   return (
-    <article className="group relative flex h-full flex-col border border-steel bg-graphite transition-colors hover:border-steel-light">
-      <div className="overflow-hidden border-b border-steel bg-carbon">
+    <article data-reveal className="group" style={{ "--delay": `${delay}ms` } as React.CSSProperties}>
+      <Link href={link} className="block overflow-hidden rounded-lg bg-night" tabIndex={-1} aria-hidden="true">
         <ProductVisual
           src={product.images[0]}
           alt=""
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="aspect-[4/3] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
         />
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-center justify-between gap-3">
-          <StatusBadge statut={product.statut} locale={locale} />
-          <span className="text-xs text-ash">{d.shop.categories[product.categorie]}</span>
-        </div>
-        <h2 className="text-lg font-extrabold uppercase leading-snug tracking-tight">
-          <Link href={link} className="after:absolute after:inset-0 focus-visible:outline-none group-has-[:focus-visible]:underline">
+      </Link>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <h3 className="font-semibold leading-snug">
+          <Link href={link} className="hover:text-accent-ink">
             {t(product.nom, locale)}
           </Link>
-        </h2>
-        <p className="text-sm leading-relaxed text-ash">{t(product.descriptionCourte, locale)}</p>
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-steel pt-4">
-          <Price product={product} locale={locale} className="text-xl font-bold" />
-          <span className="text-xs text-ash">{t(product.delaiFabrication, locale)}</span>
-        </div>
+        </h3>
+        <Price product={product} locale={locale} className="font-[family-name:var(--font-jetbrains)] text-sm font-semibold" />
       </div>
+      <p className="mt-1 text-sm text-muted">
+        {fit} · {d.common.status[product.statut]}
+      </p>
     </article>
   );
 }

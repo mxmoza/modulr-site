@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { parseVehicle, useSavedVehicleRaw } from "@/lib/vehicle-store";
 import { ErrorText, Field, Honeypot, SuccessPanel } from "./FormBits";
 
 const MAX_FILES = 6;
@@ -32,6 +33,9 @@ export function CustomForm({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "done">("idle");
   const [tooBig, setTooBig] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  // Véhicule choisi sur l'accueil : sert à pré-remplir marque / modèle / année.
+  const savedRaw = useSavedVehicleRaw();
+  const saved = parseVehicle(savedRaw);
 
 
   async function onFiles(list: FileList | null) {
@@ -77,22 +81,22 @@ export function CustomForm({ locale }: { locale: Locale }) {
     <form onSubmit={submit} className="relative space-y-10">
       <Honeypot />
       <fieldset className="space-y-5">
-        <legend className="mb-5 text-xl font-extrabold uppercase tracking-tight">{d.custom.vehicleLegend}</legend>
-        <div className="grid gap-5 sm:grid-cols-[1fr_1fr_8rem]">
+        <legend className="display-tight mb-5 text-2xl">{d.custom.vehicleLegend}</legend>
+        <div key={savedRaw ?? "none"} className="grid gap-5 sm:grid-cols-[1fr_1fr_8rem]">
           <Field label={d.custom.make} required>
-            <input name="make" required className="field" placeholder="Honda" />
+            <input name="make" required defaultValue={saved?.marque} className="field" placeholder="Honda" />
           </Field>
           <Field label={d.custom.model} required>
-            <input name="model" required className="field" placeholder="Civic Si" />
+            <input name="model" required defaultValue={saved?.modele} className="field" placeholder="Civic Si" />
           </Field>
           <Field label={d.custom.year} required>
-            <input name="year" required inputMode="numeric" pattern="(19|20)[0-9]{2}" maxLength={4} className="field tabular" placeholder="2019" />
+            <input name="year" required defaultValue={saved?.annee} inputMode="numeric" pattern="(19|20)[0-9]{2}" maxLength={4} className="field tabular" placeholder="2019" />
           </Field>
         </div>
       </fieldset>
 
       <fieldset className="space-y-5">
-        <legend className="mb-5 text-xl font-extrabold uppercase tracking-tight">{d.custom.projectLegend}</legend>
+        <legend className="display-tight mb-5 text-2xl">{d.custom.projectLegend}</legend>
         <Field label={d.custom.idea} hint={d.custom.ideaHint} required>
           <textarea name="idea" required rows={5} className="field" />
         </Field>
@@ -102,15 +106,15 @@ export function CustomForm({ locale }: { locale: Locale }) {
 
         <div>
           <span className="label">
-            {d.custom.photos} <span className="font-normal text-ash">({opt})</span>
+            {d.custom.photos} <span className="font-normal text-muted">({opt})</span>
           </span>
-          <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-steel-light bg-graphite px-4 py-6 text-center transition-colors hover:border-violet has-[:focus-visible]:border-violet">
-            <svg viewBox="0 0 24 24" className="h-7 w-7 text-violet" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong bg-card px-4 py-6 text-center transition-colors hover:border-accent has-[:focus-visible]:border-accent">
+            <svg viewBox="0 0 24 24" className="h-7 w-7 text-accent-ink" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M4 7h3l2-2h6l2 2h3v12H4z" strokeLinejoin="round" />
               <circle cx="12" cy="13" r="3.5" />
             </svg>
             <span className="text-sm font-semibold">{d.custom.photos}</span>
-            <span className="text-xs text-ash">{d.custom.photosHint}</span>
+            <span className="text-xs text-muted">{d.custom.photosHint}</span>
             <input
               ref={input}
               type="file"
@@ -124,18 +128,18 @@ export function CustomForm({ locale }: { locale: Locale }) {
           </label>
           {photos.length > 0 && (
             <>
-              <p className="mt-3 text-sm text-ash" aria-live="polite">
+              <p className="mt-3 text-sm text-muted" aria-live="polite">
                 {d.custom.photosSelected(photos.length)}
               </p>
               <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {photos.map((p, i) => (
-                  <li key={p.url} className="relative aspect-square overflow-hidden border border-steel">
+                  <li key={p.url} className="relative aspect-square overflow-hidden border border-line">
                     {/* eslint-disable-next-line @next/next/no-img-element -- aperçu local (blob:) */}
                     <img src={p.url} alt="" className="h-full w-full object-cover" />
                     <button
                       type="button"
                       onClick={() => removePhoto(i)}
-                      className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center bg-carbon/85 text-sm"
+                      className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center bg-paper text-sm"
                       aria-label={`${d.custom.removePhoto} ${i + 1}`}
                     >
                       ✕
@@ -160,7 +164,7 @@ export function CustomForm({ locale }: { locale: Locale }) {
       </fieldset>
 
       <fieldset className="space-y-5">
-        <legend className="mb-5 text-xl font-extrabold uppercase tracking-tight">{d.custom.contactLegend}</legend>
+        <legend className="display-tight mb-5 text-2xl">{d.custom.contactLegend}</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label={d.custom.name} required>
             <input name="name" required autoComplete="name" className="field" />
